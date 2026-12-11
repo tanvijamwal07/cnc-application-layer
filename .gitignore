@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# Generated at run time
+maildir/**/*.eml
+ftproot/uploaded_by_client.txt
+ftproot/ftps_test_upload.txt
+certs/                      # local TLS certificate and SSH host key: never commit private keys
+
+# OS / editor
+Thumbs.db
+desktop.ini
+.vscode/
+dist/
+build/

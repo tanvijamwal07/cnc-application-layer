@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><title>About</title>
+<link rel="stylesheet" href="/style.css"></head>
+<body>
+<h1>About this server</h1>
+<p>No web framework is used. The server performs the full socket sequence
+itself: <code>socket()</code>, <code>bind()</code>, <code>listen()</code>,
+<code>accept()</code>, then parses the request line and headers by hand and
+writes a status line, headers and body back onto the connection.</p>
+<p>Each client is handled in its own thread, which makes this a
+<b>concurrent</b> server rather than an iterative one.</p>
+<p><a href="/index.html">&larr; back</a></p>
+</body>
+</html>

@@ -1,0 +1,4 @@
+# NetLayer Lab - Python 3.9 or newer
+customtkinter>=5.2,<7     # desktop GUI
+cryptography>=42          # generates the local TLS certificate (HTTPS, FTPS, IMAPS)
+paramiko>=3.4             # SSH transport (the command set behind it is simulated)

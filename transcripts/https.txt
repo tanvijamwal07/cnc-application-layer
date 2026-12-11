@@ -1,0 +1,78 @@
+
+======================================================================
+   HTTPS  DEMONSTRATION
+======================================================================
+21:28:26.607  HTTPS   *   === 1. GET /index.html over TLS (certificate verified) ===
+21:28:26.608  HTTPS   *   connection from 127.0.0.1:37500
+21:28:26.610  HTTPS  -->  GET /index.html HTTP/1.1
+21:28:26.610  HTTPS  -->  Host: 127.0.0.1:8443
+21:28:26.610  HTTPS  -->  Connection: close
+21:28:26.610  HTTPS  -->  
+21:28:26.610  HTTPS   *   TLS established: TLSv1.3 / TLS_AES_256_GCM_SHA384
+21:28:26.610  HTTPS  <--  GET /index.html HTTP/1.1
+21:28:26.610  HTTPS  <--  Host: 127.0.0.1:8443
+21:28:26.610  HTTPS  <--  Connection: close
+21:28:26.610  HTTPS  -->  HTTP/1.1 200 OK
+21:28:26.610  HTTPS  -->  Date: Fri, 11 Dec 2026 15:58:26 GMT
+21:28:26.610  HTTPS  -->  Server: CNC-AppLayer/1.0 (Python sockets)
+21:28:26.610  HTTPS  -->  Content-Type: text/html
+21:28:26.610  HTTPS  -->  Content-Length: 979
+21:28:26.610  HTTPS  -->  Connection: close
+21:28:26.610  HTTPS  -->  <979 byte body>
+21:28:26.610  HTTPS   *   closed 127.0.0.1:37500
+21:28:26.611  HTTPS  <--  HTTP/1.1 200 OK; verified TLSv1.3 / TLS_AES_256_GCM_SHA384
+21:28:26.611  HTTPS   *     HTTP/1.1 200 OK | 4.1 ms | 979 body bytes
+21:28:26.611  HTTPS   *     TLS: TLSv1.3 / TLS_AES_256_GCM_SHA384 | certificate verified (CN=localhost, valid until Mar 15 15:58:19 2029 GMT)
+21:28:26.611  HTTPS   *     
+21:28:26.611  HTTPS   *     HTTP/1.1 200 OK
+21:28:26.611  HTTPS   *     Date: Fri, 11 Dec 2026 15:58:26 GMT
+21:28:26.611  HTTPS   *     Server: CNC-AppLayer/1.0 (Python sockets)
+21:28:26.611  HTTPS   *     Content-Type: text/html
+21:28:26.611  HTTPS   *     Content-Length: 979
+21:28:26.611  HTTPS   *   === 2. GET a missing page - 404 travels inside TLS too ===
+21:28:26.612  HTTPS   *   connection from 127.0.0.1:37508
+21:28:26.613  HTTPS  -->  GET /nothing.html HTTP/1.1
+21:28:26.613  HTTPS  -->  Host: 127.0.0.1:8443
+21:28:26.613  HTTPS  -->  Connection: close
+21:28:26.613  HTTPS  -->  
+21:28:26.613  HTTPS   *   TLS established: TLSv1.3 / TLS_AES_256_GCM_SHA384
+21:28:26.613  HTTPS  <--  GET /nothing.html HTTP/1.1
+21:28:26.613  HTTPS  <--  Host: 127.0.0.1:8443
+21:28:26.613  HTTPS  <--  Connection: close
+21:28:26.613  HTTPS  -->  HTTP/1.1 404 Not Found
+21:28:26.613  HTTPS  -->  Date: Fri, 11 Dec 2026 15:58:26 GMT
+21:28:26.614  HTTPS  -->  Server: CNC-AppLayer/1.0 (Python sockets)
+21:28:26.614  HTTPS  -->  Content-Type: text/html
+21:28:26.614  HTTPS  -->  Content-Length: 83
+21:28:26.614  HTTPS  -->  Connection: close
+21:28:26.614  HTTPS  -->  <83 byte body>
+21:28:26.614  HTTPS   *   closed 127.0.0.1:37508
+21:28:26.614  HTTPS  <--  HTTP/1.1 404 Not Found; verified TLSv1.3 / TLS_AES_256_GCM_SHA384
+21:28:26.614  HTTPS   *     HTTP/1.1 404 Not Found | 2.8 ms | 83 body bytes
+21:28:26.614  HTTPS   *     TLS: TLSv1.3 / TLS_AES_256_GCM_SHA384 | certificate verified (CN=localhost, valid until Mar 15 15:58:19 2029 GMT)
+21:28:26.614  HTTPS   *   === 3. POST a form over TLS ===
+21:28:26.614  HTTPS   *   connection from 127.0.0.1:37516
+21:28:26.616  HTTPS  -->  POST /submit HTTP/1.1
+21:28:26.616  HTTPS  -->  Host: 127.0.0.1:8443
+21:28:26.616  HTTPS  -->  Connection: close
+21:28:26.616  HTTPS  -->  Content-Type: application/x-www-form-urlencoded
+21:28:26.616  HTTPS  -->  Content-Length: 21
+21:28:26.616  HTTPS  -->  
+21:28:26.616  HTTPS   *   TLS established: TLSv1.3 / TLS_AES_256_GCM_SHA384
+21:28:26.616  HTTPS  <--  POST /submit HTTP/1.1
+21:28:26.616  HTTPS  <--  Host: 127.0.0.1:8443
+21:28:26.616  HTTPS  <--  Connection: close
+21:28:26.616  HTTPS  <--  Content-Type: application/x-www-form-urlencoded
+21:28:26.616  HTTPS  <--  Content-Length: 21
+21:28:26.616  HTTPS   *   POST body parsed: {'name': ['Group'], 'course': ['CNC']}
+21:28:26.617  HTTPS  -->  HTTP/1.1 201 Created
+21:28:26.617  HTTPS  -->  Date: Fri, 11 Dec 2026 15:58:26 GMT
+21:28:26.617  HTTPS  -->  Server: CNC-AppLayer/1.0 (Python sockets)
+21:28:26.617  HTTPS  -->  Content-Type: text/html
+21:28:26.617  HTTPS  -->  Content-Length: 154
+21:28:26.617  HTTPS  -->  Connection: close
+21:28:26.617  HTTPS  -->  <154 byte body>
+21:28:26.617  HTTPS   *   closed 127.0.0.1:37516
+21:28:26.617  HTTPS  <--  HTTP/1.1 201 Created; verified TLSv1.3 / TLS_AES_256_GCM_SHA384
+21:28:26.617  HTTPS   *     HTTP/1.1 201 Created | 3.1 ms | 154 body bytes
+21:28:26.617  HTTPS   *     TLS: TLSv1.3 / TLS_AES_256_GCM_SHA384 | certificate verified (CN=localhost, valid until Mar 15 15:58:19 2029 GMT)

@@ -1,0 +1,107 @@
+
+======================================================================
+   TELNET  DEMONSTRATION
+======================================================================
+21:28:21.585  TELNET  *   === 1. connect and negotiate options ===
+21:28:21.585  TELNET  *   connection from 127.0.0.1:45560
+21:28:21.586  TELNET -->  IAC WILL ECHO | IAC WILL SUPPRESS-GO-AHEAD | IAC DO NAWS
+21:28:21.586  TELNET -->  Username:
+21:28:22.187  TELNET <--  IAC WILL ECHO
+21:28:22.187  TELNET <--  IAC WILL SUPPRESS-GO-AHEAD
+21:28:22.187  TELNET <--  IAC DO NAWS
+21:28:22.187  TELNET -->  IAC DO ECHO
+21:28:22.187  TELNET <--  IAC DO ECHO  (option negotiation)
+21:28:22.187  TELNET -->  IAC DO SUPPRESS-GO-AHEAD
+21:28:22.187  TELNET <--  IAC DO SUPPRESS-GO-AHEAD  (option negotiation)
+21:28:22.187  TELNET -->  IAC WONT NAWS
+21:28:22.187  TELNET <--  IAC WONT NAWS  (option negotiation)
+21:28:22.187  TELNET <--  *************************************************************
+21:28:22.187  TELNET <--  *   SMVDU - Computer Network and Communications Laboratory   *
+21:28:22.187  TELNET <--  *   Application Layer Project : TELNET / NVT demonstration   *
+21:28:22.187  TELNET <--  *   Unauthorised access is prohibited.                       *
+21:28:22.187  TELNET <--  *************************************************************
+21:28:22.187  TELNET <--  User Access Verification
+21:28:22.187  TELNET <--  Username: 
+21:28:22.187  TELNET  *   === 2. log in ===
+21:28:22.187  TELNET -->  admin
+21:28:22.188  TELNET <--  username = admin
+21:28:22.188  TELNET -->  Password:
+21:28:22.588  TELNET <--  Password: 
+21:28:22.588  TELNET -->  ********
+21:28:22.589  TELNET <--  password = ********
+21:28:22.589  TELNET  *   user 'admin' authenticated from 127.0.0.1
+21:28:22.989  TELNET <--  R1>
+21:28:22.989  TELNET  *   === 3. run commands on the remote device ===
+21:28:22.989  TELNET -->  show ip interface brief
+21:28:22.989  TELNET <--  show ip interface brief
+21:28:22.990  TELNET -->  <260 bytes of command output>
+21:28:23.390  TELNET <--  Interface              IP-Address      OK? Method Status    Protocol
+21:28:23.390  TELNET <--  GigabitEthernet0/0     192.168.1.1     YES manual up        up
+21:28:23.390  TELNET <--  GigabitEthernet0/1     192.168.2.1     YES manual up        up
+21:28:23.390  TELNET <--  Vlan1                  unassigned      YES unset  admin down down
+21:28:23.390  TELNET <--  R1>
+21:28:23.391  TELNET -->  show ip route
+21:28:23.391  TELNET <--  show ip route
+21:28:23.391  TELNET -->  <205 bytes of command output>
+21:28:23.791  TELNET <--  Codes: C - connected, S - static, R - RIP
+21:28:23.791  TELNET <--  C    192.168.1.0/24 is directly connected, GigabitEthernet0/0
+21:28:23.791  TELNET <--  C    192.168.2.0/24 is directly connected, GigabitEthernet0/1
+21:28:23.791  TELNET <--  S*   0.0.0.0/0 [1/0] via 192.168.2.254
+21:28:23.791  TELNET <--  R1>
+21:28:23.792  TELNET -->  show run
+21:28:23.792  TELNET <--  show run
+21:28:23.792  TELNET -->  <36 bytes of command output>
+21:28:24.193  TELNET <--  % Invalid input - use 'enable' first
+21:28:24.193  TELNET <--  R1>
+21:28:24.193  TELNET -->  enable
+21:28:24.193  TELNET <--  enable
+21:28:24.593  TELNET <--  R1#
+21:28:24.594  TELNET -->  show run
+21:28:24.594  TELNET <--  show run
+21:28:24.594  TELNET -->  <320 bytes of command output>
+21:28:24.995  TELNET <--  Building configuration...
+21:28:24.995  TELNET <--  Current configuration : 612 bytes
+21:28:24.995  TELNET <--  !
+21:28:24.995  TELNET <--  version 15.1
+21:28:24.995  TELNET <--  hostname R1
+21:28:24.995  TELNET <--  !
+21:28:24.995  TELNET <--  interface GigabitEthernet0/0
+21:28:24.995  TELNET <--   ip address 192.168.1.1 255.255.255.0
+21:28:24.995  TELNET <--   no shutdown
+21:28:24.995  TELNET <--  !
+21:28:24.995  TELNET <--  interface GigabitEthernet0/1
+21:28:24.995  TELNET <--   ip address 192.168.2.1 255.255.255.0
+21:28:24.995  TELNET <--   no shutdown
+21:28:24.995  TELNET <--  !
+21:28:24.995  TELNET <--  ip route 0.0.0.0 0.0.0.0 192.168.2.254
+21:28:24.995  TELNET <--  !
+21:28:24.995  TELNET <--  line vty 0 4
+21:28:24.995  TELNET <--   login
+21:28:24.995  TELNET <--  !
+21:28:24.995  TELNET <--  end
+21:28:24.995  TELNET <--  R1#
+21:28:24.995  TELNET -->  ping 192.168.2.254
+21:28:24.995  TELNET <--  ping 192.168.2.254
+21:28:24.995  TELNET -->  <176 bytes of command output>
+21:28:25.396  TELNET <--  Type escape sequence to abort.
+21:28:25.396  TELNET <--  Sending 5, 100-byte ICMP Echos to 192.168.2.254, timeout is 2 seconds:
+21:28:25.396  TELNET <--  !!!!!
+21:28:25.396  TELNET <--  Success rate is 100 percent (5/5), round-trip min/avg/max = 1/2/4 ms
+21:28:25.396  TELNET <--  R1#
+21:28:25.396  TELNET -->  show users
+21:28:25.396  TELNET <--  show users
+21:28:25.396  TELNET -->  <109 bytes of command output>
+21:28:25.797  TELNET <--      Line       User       Host(s)      Idle Location
+21:28:25.797  TELNET <--  *  0 vty 0    admin      idle         00:00:00 127.0.0.1
+21:28:25.797  TELNET <--  R1#
+21:28:25.797  TELNET -->  frobnicate
+21:28:25.797  TELNET <--  frobnicate
+21:28:25.797  TELNET -->  <55 bytes of command output>
+21:28:26.198  TELNET <--  % Unknown command: 'frobnicate'   (type ? for the list)
+21:28:26.198  TELNET <--  R1#
+21:28:26.198  TELNET  *   === 4. close the session ===
+21:28:26.198  TELNET -->  exit
+21:28:26.198  TELNET <--  exit
+21:28:26.198  TELNET -->  Connection closed by foreign host.
+21:28:26.198  TELNET <--  Connection closed by foreign host.
+21:28:26.198  TELNET  *   closed 127.0.0.1:45560

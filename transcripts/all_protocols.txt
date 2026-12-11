@@ -1,0 +1,1180 @@
+
+===============================================================
+   COMPUTER NETWORK AND COMMUNICATIONS  -  PROJECT
+   OSI / TCP-IP  APPLICATION  LAYER  :  IMPLEMENTATION
+   Twelve protocols: seven on raw Berkeley sockets + five secure variants
+===============================================================
+
+======================================================================
+   HTTP  DEMONSTRATION
+======================================================================
+21:28:19.794  HTTP    *   === 1. GET an existing page ===
+21:28:19.795  HTTP   -->  GET /index.html HTTP/1.1
+21:28:19.795  HTTP   -->  Host: 127.0.0.1:8080
+21:28:19.795  HTTP   -->  User-Agent: CNC-AppLayer-Client/1.0
+21:28:19.795  HTTP   -->  Accept: */*
+21:28:19.795  HTTP   -->  Connection: close
+21:28:19.795  HTTP    *   connection from 127.0.0.1:56778
+21:28:19.795  HTTP   <--  GET /index.html HTTP/1.1
+21:28:19.795  HTTP   <--  Host: 127.0.0.1:8080
+21:28:19.795  HTTP   <--  User-Agent: CNC-AppLayer-Client/1.0
+21:28:19.795  HTTP   <--  Accept: */*
+21:28:19.795  HTTP   <--  Connection: close
+21:28:19.796  HTTP   -->  HTTP/1.1 200 OK
+21:28:19.796  HTTP   -->  Date: Fri, 11 Dec 2026 15:58:19 GMT
+21:28:19.796  HTTP   -->  Server: CNC-AppLayer/1.0 (Python sockets)
+21:28:19.796  HTTP   -->  Content-Type: text/html
+21:28:19.796  HTTP   -->  Content-Length: 979
+21:28:19.796  HTTP   -->  Connection: close
+21:28:19.796  HTTP   -->  <979 byte body>
+21:28:19.796  HTTP    *   closed 127.0.0.1:56778
+21:28:19.796  HTTP    *   first bytes of the response on the wire:
+21:28:19.796  HTTP   <--  HTTP/1.1 200 OK
+21:28:19.796  HTTP   <--  Date: Fri, 11 Dec 2026 15:58:19 GMT
+21:28:19.796  HTTP   <--  Server: CNC-AppLayer/1.0 (Python sockets)
+21:28:19.796  HTTP   <--  Content-Type: text/html
+21:28:19.796  HTTP   <--  Content-Length: 979
+21:28:19.796  HTTP   <--  Connection: close
+21:28:19.796  HTTP    *   body: 979 bytes
+21:28:19.796  HTTP   <--  <!DOCTYPE html>
+21:28:19.796  HTTP   <--  <html lang="en">
+21:28:19.796  HTTP   <--  <head>
+21:28:19.796  HTTP   <--  <meta charset="utf-8">
+21:28:19.796  HTTP   <--  <title>CNC Application Layer Project</title>
+21:28:19.796  HTTP   <--  <link rel="stylesheet" href="/style.css">
+21:28:19.796  HTTP   <--  </head>
+21:28:19.796  HTTP   <--  <body>
+21:28:19.796  HTTP   <--  <h1>Application Layer &mdash; Live Demonstration Server</h1>
+21:28:19.796  HTTP   <--  <p>This page was served by <b>http_server.py</b>, an HTTP/1.1 origin serve
+21:28:19.796  HTTP    *   === 2. GET a page that does not exist (404) ===
+21:28:19.796  HTTP   -->  GET /missing.html HTTP/1.1
+21:28:19.796  HTTP   -->  Host: 127.0.0.1:8080
+21:28:19.796  HTTP    *   connection from 127.0.0.1:56794
+21:28:19.797  HTTP   -->  User-Agent: CNC-AppLayer-Client/1.0
+21:28:19.797  HTTP   -->  Accept: */*
+21:28:19.797  HTTP   -->  Connection: close
+21:28:19.797  HTTP   <--  GET /missing.html HTTP/1.1
+21:28:19.797  HTTP   <--  Host: 127.0.0.1:8080
+21:28:19.797  HTTP   <--  User-Agent: CNC-AppLayer-Client/1.0
+21:28:19.797  HTTP   <--  Accept: */*
+21:28:19.797  HTTP   <--  Connection: close
+21:28:19.797  HTTP   -->  HTTP/1.1 404 Not Found
+21:28:19.797  HTTP   -->  Date: Fri, 11 Dec 2026 15:58:19 GMT
+21:28:19.797  HTTP   -->  Server: CNC-AppLayer/1.0 (Python sockets)
+21:28:19.797  HTTP   -->  Content-Type: text/html
+21:28:19.797  HTTP   -->  Content-Length: 83
+21:28:19.797  HTTP   -->  Connection: close
+21:28:19.797  HTTP   -->  <83 byte body>
+21:28:19.797  HTTP    *   closed 127.0.0.1:56794
+21:28:19.797  HTTP   <--  HTTP/1.1 404 Not Found
+21:28:19.797  HTTP   <--  Date: Fri, 11 Dec 2026 15:58:19 GMT
+21:28:19.797  HTTP   <--  Server: CNC-AppLayer/1.0 (Python sockets)
+21:28:19.797  HTTP   <--  Content-Type: text/html
+21:28:19.797  HTTP   <--  Content-Length: 83
+21:28:19.798  HTTP   <--  Connection: close
+21:28:19.798  HTTP    *   body: 83 bytes
+21:28:19.798  HTTP   <--  <html><body><h1>404 Not Found</h1>/missing.html is not on this server</body></html>
+21:28:19.798  HTTP    *   === 3. HEAD - headers only, no body ===
+21:28:19.798  HTTP   -->  HEAD /index.html HTTP/1.1
+21:28:19.798  HTTP   -->  Host: 127.0.0.1:8080
+21:28:19.798  HTTP   -->  User-Agent: CNC-AppLayer-Client/1.0
+21:28:19.798  HTTP   -->  Accept: */*
+21:28:19.798  HTTP   -->  Connection: close
+21:28:19.798  HTTP    *   connection from 127.0.0.1:56800
+21:28:19.798  HTTP   <--  HEAD /index.html HTTP/1.1
+21:28:19.798  HTTP   <--  Host: 127.0.0.1:8080
+21:28:19.798  HTTP   <--  User-Agent: CNC-AppLayer-Client/1.0
+21:28:19.798  HTTP   <--  Accept: */*
+21:28:19.798  HTTP   <--  Connection: close
+21:28:19.798  HTTP   -->  HTTP/1.1 200 OK
+21:28:19.798  HTTP   -->  Date: Fri, 11 Dec 2026 15:58:19 GMT
+21:28:19.798  HTTP   -->  Server: CNC-AppLayer/1.0 (Python sockets)
+21:28:19.798  HTTP   -->  Content-Type: text/html
+21:28:19.798  HTTP   -->  Content-Length: 979
+21:28:19.798  HTTP   -->  Connection: close
+21:28:19.798  HTTP   -->  <979 byte body>
+21:28:19.798  HTTP    *   closed 127.0.0.1:56800
+21:28:19.798  HTTP   <--  HTTP/1.1 200 OK
+21:28:19.798  HTTP   <--  Date: Fri, 11 Dec 2026 15:58:19 GMT
+21:28:19.798  HTTP   <--  Server: CNC-AppLayer/1.0 (Python sockets)
+21:28:19.798  HTTP   <--  Content-Type: text/html
+21:28:19.799  HTTP   <--  Content-Length: 979
+21:28:19.799  HTTP   <--  Connection: close
+21:28:19.799  HTTP    *   body: 0 bytes
+21:28:19.799  HTTP    *   === 4. POST a form ===
+21:28:19.799  HTTP   -->  POST /submit HTTP/1.1
+21:28:19.799  HTTP   -->  Host: 127.0.0.1:8080
+21:28:19.799  HTTP   -->  User-Agent: CNC-AppLayer-Client/1.0
+21:28:19.799  HTTP   -->  Accept: */*
+21:28:19.799  HTTP   -->  Content-Type: application/x-www-form-urlencoded
+21:28:19.799  HTTP   -->  Content-Length: 42
+21:28:19.799  HTTP    *   connection from 127.0.0.1:56810
+21:28:19.799  HTTP   -->  Connection: close
+21:28:19.799  HTTP   -->  name=Harsh&roll=24bcs026&layer=application
+21:28:19.799  HTTP   <--  POST /submit HTTP/1.1
+21:28:19.799  HTTP   <--  Host: 127.0.0.1:8080
+21:28:19.799  HTTP   <--  User-Agent: CNC-AppLayer-Client/1.0
+21:28:19.799  HTTP   <--  Accept: */*
+21:28:19.799  HTTP   <--  Content-Type: application/x-www-form-urlencoded
+21:28:19.799  HTTP   <--  Content-Length: 42
+21:28:19.799  HTTP   <--  Connection: close
+21:28:19.799  HTTP    *   POST body parsed: {'name': ['Harsh'], 'roll': ['24bcs026'], 'layer': ['application']}
+21:28:19.799  HTTP   -->  HTTP/1.1 201 Created
+21:28:19.799  HTTP   -->  Date: Fri, 11 Dec 2026 15:58:19 GMT
+21:28:19.799  HTTP   -->  Server: CNC-AppLayer/1.0 (Python sockets)
+21:28:19.799  HTTP   -->  Content-Type: text/html
+21:28:19.799  HTTP   -->  Content-Length: 192
+21:28:19.799  HTTP   -->  Connection: close
+21:28:19.799  HTTP   -->  <192 byte body>
+21:28:19.799  HTTP    *   closed 127.0.0.1:56810
+21:28:19.799  HTTP   <--  HTTP/1.1 201 Created
+21:28:19.800  HTTP   <--  Date: Fri, 11 Dec 2026 15:58:19 GMT
+21:28:19.800  HTTP   <--  Server: CNC-AppLayer/1.0 (Python sockets)
+21:28:19.800  HTTP   <--  Content-Type: text/html
+21:28:19.800  HTTP   <--  Content-Length: 192
+21:28:19.800  HTTP   <--  Connection: close
+21:28:19.800  HTTP    *   body: 192 bytes
+21:28:19.800  HTTP   <--  <html><body><h1>201 Created</h1><p>Server received your form at /submit</p><ul><li><b>name</b> = Harsh</li><li><b>roll</b> = 24bcs026</li><li><b>layer</b> = application</li></ul></body></html>
+
+======================================================================
+   DNS  DEMONSTRATION
+======================================================================
+21:28:20.000  DNS     *   === 1. A record lookup ===
+21:28:20.000  DNS    -->  query id=0xf604 www.cnclab.local. A
+21:28:20.001  DNS    <--  query id=0xf604 rd=1 www.cnclab.local. A from 127.0.0.1:59709
+21:28:20.001  DNS     *   query bytes on the wire:
+21:28:20.001  DNS    -->  answer  www.cnclab.local. A 127.0.0.1  ttl=300
+21:28:20.001  DNS    <--  response aa=1 rcode=NOERROR answers=1
+21:28:20.001  DNS    <--    www.cnclab.local.  300  IN  A  127.0.0.1
+21:28:20.001  DNS     *   === 2. another A record ===
+21:28:20.001  DNS    -->  query id=0x78c7 smvdu.cnclab.local. A
+21:28:20.001  DNS    <--  query id=0x78c7 rd=1 smvdu.cnclab.local. A from 127.0.0.1:37321
+21:28:20.001  DNS     *   query bytes on the wire:
+21:28:20.001  DNS    -->  answer  smvdu.cnclab.local. A 10.0.0.25  ttl=300
+21:28:20.001  DNS    <--  response aa=1 rcode=NOERROR answers=1
+21:28:20.001  DNS    <--    smvdu.cnclab.local.  300  IN  A  10.0.0.25
+21:28:20.001  DNS     *   === 3. CNAME, resolved through to the A record ===
+21:28:20.001  DNS    -->  query id=0xad65 web.cnclab.local. A
+21:28:20.001  DNS    <--  query id=0xad65 rd=1 web.cnclab.local. A from 127.0.0.1:59769
+21:28:20.002  DNS     *   query bytes on the wire:
+21:28:20.002  DNS    -->  answer  web.cnclab.local. CNAME www.cnclab.local.  ttl=300
+21:28:20.002  DNS    -->  answer  www.cnclab.local. A 127.0.0.1  ttl=300
+21:28:20.002  DNS    <--  response aa=1 rcode=NOERROR answers=2
+21:28:20.002  DNS    <--    web.cnclab.local.  300  IN  CNAME  www.cnclab.local.
+21:28:20.002  DNS    <--    www.cnclab.local.  300  IN  A  127.0.0.1
+21:28:20.002  DNS     *   === 4. name that does not exist ===
+21:28:20.002  DNS    -->  query id=0x55b3 nosuchhost.cnclab.local. A
+21:28:20.002  DNS    <--  query id=0x55b3 rd=1 nosuchhost.cnclab.local. A from 127.0.0.1:51238
+21:28:20.002  DNS     *   query bytes on the wire:
+21:28:20.002  DNS    -->  response rcode=NXDOMAIN (no such name)
+21:28:20.002  DNS    <--  response aa=1 rcode=NXDOMAIN answers=0
+21:28:20.002  DNS    <--    ** server can't find nosuchhost.cnclab.local.: NXDOMAIN
+
+======================================================================
+   FTP  DEMONSTRATION
+======================================================================
+21:28:20.203  FTP     *   === 1. connect and log in ===
+21:28:20.203  FTP     *   connection from 127.0.0.1:54284
+21:28:20.204  FTP    -->  220 CNC Application Layer FTP service ready
+21:28:20.204  FTP    <--  220 CNC Application Layer FTP service ready
+21:28:20.204  FTP    -->  USER student
+21:28:20.204  FTP    <--  USER student
+21:28:20.204  FTP    -->  331 User name okay, need password
+21:28:20.204  FTP    <--  331 User name okay, need password
+21:28:20.204  FTP    -->  PASS ********
+21:28:20.204  FTP    <--  PASS ********
+21:28:20.204  FTP    -->  230 User logged in, proceed
+21:28:20.204  FTP    <--  230 User logged in, proceed
+21:28:20.204  FTP    -->  SYST
+21:28:20.204  FTP    <--  SYST
+21:28:20.204  FTP    -->  215 UNIX Type: L8
+21:28:20.204  FTP    <--  215 UNIX Type: L8
+21:28:20.204  FTP    -->  PWD
+21:28:20.204  FTP    <--  PWD
+21:28:20.204  FTP    -->  257 "/" is the current directory
+21:28:20.204  FTP    <--  257 "/" is the current directory
+21:28:20.204  FTP     *   === 2. directory listing over the data channel ===
+21:28:20.204  FTP    -->  PASV
+21:28:20.204  FTP    <--  PASV
+21:28:20.204  FTP    -->  227 Entering Passive Mode (127,0,0,1,150,71)
+21:28:20.204  FTP     *   data channel waiting on 127.0.0.1:38471
+21:28:20.204  FTP    <--  227 Entering Passive Mode (127,0,0,1,150,71)
+21:28:20.204  FTP     *   data channel will be 127.0.0.1:38471
+21:28:20.204  FTP    -->  LIST
+21:28:20.204  FTP    <--  LIST
+21:28:20.204  FTP     *   passive-mode data connection from 127.0.0.1:60040
+21:28:20.204  FTP    -->  150 Opening data connection for file list
+21:28:20.204  FTP     *   sent listing (121 bytes) on the data channel
+21:28:20.204  FTP    -->  226 Transfer complete
+21:28:20.204  FTP    <--  150 Opening data connection for file list
+21:28:20.204  FTP    <--    -rw-r--r-- 1 ftp ftp        160 Dec 10 00:00 readme.txt
+21:28:20.204  FTP    <--    -rw-r--r-- 1 ftp ftp         93 Dec 10 00:00 router-config.txt
+21:28:20.247  FTP    <--  226 Transfer complete
+21:28:20.247  FTP     *   === 3. download a file ===
+21:28:20.247  FTP    -->  TYPE I
+21:28:20.247  FTP    <--  TYPE I
+21:28:20.247  FTP    -->  200 Type set to I (BINARY)
+21:28:20.247  FTP    <--  200 Type set to I (BINARY)
+21:28:20.247  FTP    -->  PASV
+21:28:20.247  FTP    <--  PASV
+21:28:20.247  FTP    -->  227 Entering Passive Mode (127,0,0,1,137,115)
+21:28:20.247  FTP     *   data channel waiting on 127.0.0.1:35187
+21:28:20.247  FTP    <--  227 Entering Passive Mode (127,0,0,1,137,115)
+21:28:20.247  FTP     *   data channel will be 127.0.0.1:35187
+21:28:20.247  FTP    -->  RETR readme.txt
+21:28:20.248  FTP    <--  RETR readme.txt
+21:28:20.248  FTP     *   passive-mode data connection from 127.0.0.1:32784
+21:28:20.248  FTP    -->  150 Opening I mode data connection for readme.txt (160 bytes)
+21:28:20.248  FTP     *   transferred 160 bytes on the data channel
+21:28:20.248  FTP    -->  226 Transfer complete
+21:28:20.248  FTP    <--  150 Opening I mode data connection for readme.txt (160 bytes)
+21:28:20.291  FTP    <--  226 Transfer complete
+21:28:20.291  FTP     *   received 160 bytes
+21:28:20.291  FTP    <--    | Computer Network and Communications
+21:28:20.291  FTP    <--    | Application Layer Project
+21:28:20.291  FTP    <--    | 
+21:28:20.291  FTP    <--    | This file is served over FTP by ftp_server.py.
+21:28:20.291  FTP    <--    | It proves the data connection carried real bytes.
+21:28:20.291  FTP     *   === 4. upload a file ===
+21:28:20.291  FTP    -->  PASV
+21:28:20.291  FTP    <--  PASV
+21:28:20.291  FTP    -->  227 Entering Passive Mode (127,0,0,1,181,69)
+21:28:20.291  FTP     *   data channel waiting on 127.0.0.1:46405
+21:28:20.291  FTP    <--  227 Entering Passive Mode (127,0,0,1,181,69)
+21:28:20.291  FTP     *   data channel will be 127.0.0.1:46405
+21:28:20.291  FTP    -->  STOR uploaded_by_client.txt
+21:28:20.291  FTP    <--  STOR uploaded_by_client.txt
+21:28:20.291  FTP     *   passive-mode data connection from 127.0.0.1:33846
+21:28:20.291  FTP    -->  150 Ready to receive file
+21:28:20.292  FTP    <--  150 Ready to receive file
+21:28:20.292  FTP     *   stored 88 bytes into uploaded_by_client.txt
+21:28:20.292  FTP    -->  226 Transfer complete
+21:28:20.335  FTP    <--  226 Transfer complete
+21:28:20.335  FTP     *   uploaded 88 bytes as uploaded_by_client.txt
+21:28:20.335  FTP    -->  PASV
+21:28:20.335  FTP    <--  PASV
+21:28:20.335  FTP    -->  227 Entering Passive Mode (127,0,0,1,141,145)
+21:28:20.335  FTP     *   data channel waiting on 127.0.0.1:36241
+21:28:20.335  FTP    <--  227 Entering Passive Mode (127,0,0,1,141,145)
+21:28:20.335  FTP     *   data channel will be 127.0.0.1:36241
+21:28:20.335  FTP    -->  LIST
+21:28:20.335  FTP    <--  LIST
+21:28:20.335  FTP     *   passive-mode data connection from 127.0.0.1:37010
+21:28:20.336  FTP    -->  150 Opening data connection for file list
+21:28:20.336  FTP     *   sent listing (190 bytes) on the data channel
+21:28:20.336  FTP    -->  226 Transfer complete
+21:28:20.336  FTP    <--  150 Opening data connection for file list
+21:28:20.336  FTP    <--    -rw-r--r-- 1 ftp ftp        160 Dec 10 00:00 readme.txt
+21:28:20.336  FTP    <--    -rw-r--r-- 1 ftp ftp         93 Dec 10 00:00 router-config.txt
+21:28:20.336  FTP    <--    -rw-r--r-- 1 ftp ftp         88 Dec 10 00:00 uploaded_by_client.txt
+21:28:20.379  FTP    <--  226 Transfer complete
+21:28:20.379  FTP     *   === 5. a command that needs no data channel, then quit ===
+21:28:20.379  FTP    -->  NOOP
+21:28:20.379  FTP    <--  NOOP
+21:28:20.379  FTP    -->  200 NOOP ok
+21:28:20.379  FTP    <--  200 NOOP ok
+21:28:20.379  FTP    -->  QUIT
+21:28:20.379  FTP    <--  QUIT
+21:28:20.379  FTP    -->  221 Goodbye
+21:28:20.379  FTP    <--  221 Goodbye
+21:28:20.380  FTP     *   closed 127.0.0.1:54284
+21:28:20.380  FTP     *   === 6. the SAME operations in ACTIVE mode (PORT) ===
+21:28:20.380  FTP     *   in active mode WE listen and the SERVER connects back to us
+21:28:20.380  FTP     *   connection from 127.0.0.1:54286
+21:28:20.380  FTP    -->  220 CNC Application Layer FTP service ready
+21:28:20.380  FTP    <--  220 CNC Application Layer FTP service ready
+21:28:20.380  FTP    -->  USER student
+21:28:20.380  FTP    <--  USER student
+21:28:20.380  FTP    -->  331 User name okay, need password
+21:28:20.380  FTP    <--  331 User name okay, need password
+21:28:20.380  FTP    -->  PASS ********
+21:28:20.380  FTP    <--  PASS ********
+21:28:20.380  FTP    -->  230 User logged in, proceed
+21:28:20.380  FTP    <--  230 User logged in, proceed
+21:28:20.380  FTP    -->  PORT 127,0,0,1,210,223
+21:28:20.381  FTP    <--  PORT 127,0,0,1,210,223
+21:28:20.381  FTP     *   active mode: we will connect out to 127.0.0.1:53983
+21:28:20.381  FTP    -->  200 PORT command successful
+21:28:20.381  FTP    <--  200 PORT command successful
+21:28:20.381  FTP     *   active mode: server will connect back to 127.0.0.1:53983
+21:28:20.381  FTP    -->  LIST
+21:28:20.381  FTP    <--  LIST
+21:28:20.382  FTP     *   active-mode data connection made to 127.0.0.1:53983
+21:28:20.382  FTP    -->  150 Opening data connection for file list
+21:28:20.382  FTP    <--  150 Opening data connection for file list
+21:28:20.382  FTP     *   server connected back from 127.0.0.1:51690
+21:28:20.383  FTP     *   sent listing (190 bytes) on the data channel
+21:28:20.383  FTP    <--    -rw-r--r-- 1 ftp ftp        160 Dec 10 00:00 readme.txt
+21:28:20.383  FTP    -->  226 Transfer complete
+21:28:20.383  FTP    <--    -rw-r--r-- 1 ftp ftp         93 Dec 10 00:00 router-config.txt
+21:28:20.383  FTP    <--    -rw-r--r-- 1 ftp ftp         88 Dec 10 00:00 uploaded_by_client.txt
+21:28:20.423  FTP    <--  226 Transfer complete
+21:28:20.423  FTP    -->  PORT 127,0,0,1,158,225
+21:28:20.423  FTP    <--  PORT 127,0,0,1,158,225
+21:28:20.423  FTP     *   active mode: we will connect out to 127.0.0.1:40673
+21:28:20.423  FTP    -->  200 PORT command successful
+21:28:20.423  FTP    <--  200 PORT command successful
+21:28:20.423  FTP     *   active mode: server will connect back to 127.0.0.1:40673
+21:28:20.423  FTP    -->  RETR router-config.txt
+21:28:20.423  FTP    <--  RETR router-config.txt
+21:28:20.423  FTP     *   active-mode data connection made to 127.0.0.1:40673
+21:28:20.424  FTP    -->  150 Opening A mode data connection for router-config.txt (93 bytes)
+21:28:20.424  FTP    <--  150 Opening A mode data connection for router-config.txt (93 bytes)
+21:28:20.424  FTP     *   server connected back from 127.0.0.1:33922
+21:28:20.424  FTP     *   transferred 93 bytes on the data channel
+21:28:20.424  FTP    -->  226 Transfer complete
+21:28:20.467  FTP    <--  226 Transfer complete
+21:28:20.467  FTP     *   received 93 bytes
+21:28:20.467  FTP    <--    | hostname R1
+21:28:20.467  FTP    <--    | interface gigabitEthernet 0/0
+21:28:20.467  FTP    <--    |  ip address 192.168.1.1 255.255.255.0
+21:28:20.467  FTP    <--    |  no shutdown
+21:28:20.467  FTP    -->  QUIT
+21:28:20.467  FTP    <--  QUIT
+21:28:20.467  FTP    -->  221 Goodbye
+21:28:20.467  FTP     *   closed 127.0.0.1:54286
+21:28:20.467  FTP    <--  221 Goodbye
+
+======================================================================
+   FTPBAD  DEMONSTRATION
+======================================================================
+21:28:20.669  FTP     *   === authentication failure (530) ===
+21:28:20.670  FTP     *   connection from 127.0.0.1:54300
+21:28:20.670  FTP    -->  220 CNC Application Layer FTP service ready
+21:28:20.670  FTP    <--  220 CNC Application Layer FTP service ready
+21:28:20.670  FTP    -->  USER student
+21:28:20.670  FTP    <--  USER student
+21:28:20.670  FTP    -->  331 User name okay, need password
+21:28:20.670  FTP    <--  331 User name okay, need password
+21:28:20.670  FTP    -->  PASS ********
+21:28:20.670  FTP    <--  PASS ********
+21:28:20.670  FTP    -->  530 Login incorrect
+21:28:20.670  FTP    <--  530 Login incorrect
+21:28:20.670  FTP    -->  LIST
+21:28:20.670  FTP    <--  LIST
+21:28:20.671  FTP    -->  530 Please login with USER and PASS
+21:28:20.671  FTP    <--  530 Please login with USER and PASS
+21:28:20.671  FTP    -->  QUIT
+21:28:20.671  FTP    <--  QUIT
+21:28:20.671  FTP    -->  221 Goodbye
+21:28:20.671  FTP    <--  221 Goodbye
+21:28:20.671  FTP     *   closed 127.0.0.1:54300
+
+======================================================================
+   SMTP  DEMONSTRATION
+======================================================================
+21:28:20.872  SMTP    *   === 1. user1 sends mail to user2 ===
+21:28:20.872  SMTP    *   connection from 127.0.0.1:53326
+21:28:20.873  SMTP   -->  220 cnclab.local ESMTP CNC-AppLayer ready
+21:28:20.873  SMTP   <--  220 cnclab.local ESMTP CNC-AppLayer ready
+21:28:20.873  SMTP   -->  EHLO client.cnclab.local
+21:28:20.873  SMTP   <--  EHLO client.cnclab.local
+21:28:20.873  SMTP   -->  250-cnclab.local greets client.cnclab.local
+21:28:20.873  SMTP   -->  250-SIZE 10485760
+21:28:20.873  SMTP   -->  250-8BITMIME
+21:28:20.873  SMTP   -->  250 HELP
+21:28:20.873  SMTP   <--  250-cnclab.local greets client.cnclab.local
+21:28:20.915  SMTP   <--  250-SIZE 10485760
+21:28:20.915  SMTP   <--  250-8BITMIME
+21:28:20.915  SMTP   <--  250 HELP
+21:28:20.915  SMTP   -->  MAIL FROM:<user1@cnclab.local>
+21:28:20.915  SMTP   <--  MAIL FROM:<user1@cnclab.local>
+21:28:20.915  SMTP   -->  250 2.1.0 Sender <user1@cnclab.local> OK
+21:28:20.915  SMTP   <--  250 2.1.0 Sender <user1@cnclab.local> OK
+21:28:20.915  SMTP   -->  RCPT TO:<user2@cnclab.local>
+21:28:20.915  SMTP   <--  RCPT TO:<user2@cnclab.local>
+21:28:20.915  SMTP   -->  250 2.1.5 Recipient <user2@cnclab.local> OK
+21:28:20.915  SMTP   <--  250 2.1.5 Recipient <user2@cnclab.local> OK
+21:28:20.916  SMTP   -->  DATA
+21:28:20.916  SMTP   <--  DATA
+21:28:20.916  SMTP   -->  354 Start mail input; end with <CRLF>.<CRLF>
+21:28:20.916  SMTP   <--  354 Start mail input; end with <CRLF>.<CRLF>
+21:28:20.916  SMTP   -->  <411 byte message, then the terminating '.'>
+21:28:20.959  SMTP    *   message body received, 411 bytes, 14 lines
+21:28:20.959  SMTP    *   delivered to mailbox user2/ as 1797004700959.eml
+21:28:20.959  SMTP   -->  250 2.0.0 Ok: queued as 1797004700959
+21:28:20.960  SMTP   <--  250 2.0.0 Ok: queued as 1797004700959
+21:28:20.960  SMTP   -->  QUIT
+21:28:20.960  SMTP   <--  QUIT
+21:28:20.960  SMTP   -->  221 2.0.0 Bye
+21:28:20.960  SMTP   <--  221 2.0.0 Bye
+21:28:20.960  SMTP    *   closed 127.0.0.1:53326
+21:28:20.960  SMTP    *   === 2. a second message, and VRFY ===
+21:28:20.960  SMTP    *   connection from 127.0.0.1:53332
+21:28:20.960  SMTP   -->  220 cnclab.local ESMTP CNC-AppLayer ready
+21:28:20.960  SMTP   <--  220 cnclab.local ESMTP CNC-AppLayer ready
+21:28:20.960  SMTP   -->  HELO client
+21:28:20.960  SMTP   <--  HELO client
+21:28:20.960  SMTP   -->  250 cnclab.local
+21:28:20.961  SMTP   <--  250 cnclab.local
+21:28:20.961  SMTP   -->  VRFY user2
+21:28:20.961  SMTP   <--  VRFY user2
+21:28:20.961  SMTP   -->  250 <user2@cnclab.local>
+21:28:20.961  SMTP   <--  250 <user2@cnclab.local>
+21:28:20.961  SMTP   -->  VRFY ghost
+21:28:20.961  SMTP   <--  VRFY ghost
+21:28:20.961  SMTP   -->  550 5.1.1 User unknown
+21:28:20.961  SMTP   <--  550 5.1.1 User unknown
+21:28:20.961  SMTP    *   connection from 127.0.0.1:53348
+21:28:20.961  SMTP    *   closed 127.0.0.1:53332
+21:28:20.961  SMTP   -->  220 cnclab.local ESMTP CNC-AppLayer ready
+21:28:20.961  SMTP   <--  220 cnclab.local ESMTP CNC-AppLayer ready
+21:28:20.961  SMTP   -->  EHLO client.cnclab.local
+21:28:20.961  SMTP   <--  EHLO client.cnclab.local
+21:28:20.961  SMTP   -->  250-cnclab.local greets client.cnclab.local
+21:28:20.961  SMTP   -->  250-SIZE 10485760
+21:28:20.961  SMTP   -->  250-8BITMIME
+21:28:20.961  SMTP   -->  250 HELP
+21:28:20.961  SMTP   <--  250-cnclab.local greets client.cnclab.local
+21:28:21.003  SMTP   <--  250-SIZE 10485760
+21:28:21.003  SMTP   <--  250-8BITMIME
+21:28:21.003  SMTP   <--  250 HELP
+21:28:21.003  SMTP   -->  MAIL FROM:<user2@cnclab.local>
+21:28:21.003  SMTP   <--  MAIL FROM:<user2@cnclab.local>
+21:28:21.003  SMTP   -->  250 2.1.0 Sender <user2@cnclab.local> OK
+21:28:21.003  SMTP   <--  250 2.1.0 Sender <user2@cnclab.local> OK
+21:28:21.003  SMTP   -->  RCPT TO:<user1@cnclab.local>
+21:28:21.003  SMTP   <--  RCPT TO:<user1@cnclab.local>
+21:28:21.003  SMTP   -->  250 2.1.5 Recipient <user1@cnclab.local> OK
+21:28:21.003  SMTP   <--  250 2.1.5 Recipient <user1@cnclab.local> OK
+21:28:21.003  SMTP   -->  DATA
+21:28:21.003  SMTP   <--  DATA
+21:28:21.003  SMTP   -->  354 Start mail input; end with <CRLF>.<CRLF>
+21:28:21.003  SMTP   <--  354 Start mail input; end with <CRLF>.<CRLF>
+21:28:21.004  SMTP   -->  <315 byte message, then the terminating '.'>
+21:28:21.047  SMTP    *   message body received, 315 bytes, 10 lines
+21:28:21.047  SMTP    *   delivered to mailbox user1/ as 1797004701047.eml
+21:28:21.047  SMTP   -->  250 2.0.0 Ok: queued as 1797004701047
+21:28:21.047  SMTP   <--  250 2.0.0 Ok: queued as 1797004701047
+21:28:21.047  SMTP   -->  QUIT
+21:28:21.047  SMTP   <--  QUIT
+21:28:21.047  SMTP   -->  221 2.0.0 Bye
+21:28:21.047  SMTP    *   closed 127.0.0.1:53348
+21:28:21.048  SMTP   <--  221 2.0.0 Bye
+21:28:21.048  SMTP    *   === 3. rejected recipient (550) ===
+21:28:21.048  SMTP    *   connection from 127.0.0.1:53364
+21:28:21.048  SMTP   -->  220 cnclab.local ESMTP CNC-AppLayer ready
+21:28:21.048  SMTP   <--  220 cnclab.local ESMTP CNC-AppLayer ready
+21:28:21.048  SMTP   -->  HELO client
+21:28:21.048  SMTP   <--  HELO client
+21:28:21.048  SMTP   -->  250 cnclab.local
+21:28:21.048  SMTP   <--  250 cnclab.local
+21:28:21.048  SMTP   -->  MAIL FROM:<user1@cnclab.local>
+21:28:21.048  SMTP   <--  MAIL FROM:<user1@cnclab.local>
+21:28:21.048  SMTP   -->  250 2.1.0 Sender <user1@cnclab.local> OK
+21:28:21.048  SMTP   <--  250 2.1.0 Sender <user1@cnclab.local> OK
+21:28:21.049  SMTP   -->  RCPT TO:<nobody@cnclab.local>
+21:28:21.049  SMTP   <--  RCPT TO:<nobody@cnclab.local>
+21:28:21.049  SMTP   -->  550 5.1.1 <nobody@cnclab.local>: no such mailbox here
+21:28:21.049  SMTP   <--  550 5.1.1 <nobody@cnclab.local>: no such mailbox here
+21:28:21.049  SMTP   -->  QUIT
+21:28:21.049  SMTP   <--  QUIT
+21:28:21.049  SMTP   -->  221 2.0.0 Bye
+21:28:21.049  SMTP    *   closed 127.0.0.1:53364
+21:28:21.049  SMTP   <--  221 2.0.0 Bye
+
+======================================================================
+   POP3  DEMONSTRATION
+======================================================================
+21:28:21.250  POP3    *   === 1. user2 collects the mail user1 sent ===
+21:28:21.250  POP3    *   connection from 127.0.0.1:56374
+21:28:21.250  POP3   -->  +OK CNC-AppLayer POP3 server ready
+21:28:21.251  POP3   <--  +OK CNC-AppLayer POP3 server ready
+21:28:21.251  POP3   -->  USER user2
+21:28:21.251  POP3   <--  USER user2
+21:28:21.251  POP3   -->  +OK mailbox user2 - send PASS
+21:28:21.251  POP3   <--  +OK mailbox user2 - send PASS
+21:28:21.251  POP3   -->  PASS ********
+21:28:21.251  POP3   <--  PASS ********
+21:28:21.251  POP3   -->  +OK mailbox locked, 1 messages (567 octets)
+21:28:21.253  POP3   <--  +OK mailbox locked, 1 messages (567 octets)
+21:28:21.253  POP3   -->  STAT
+21:28:21.253  POP3   <--  STAT
+21:28:21.253  POP3   -->  +OK 1 567
+21:28:21.254  POP3   <--  +OK 1 567
+21:28:21.254  POP3   -->  LIST
+21:28:21.254  POP3   <--  LIST
+21:28:21.254  POP3   -->  +OK scan listing follows
+21:28:21.254  POP3   -->  1 567
+21:28:21.254  POP3   -->  .
+21:28:21.254  POP3   <--  +OK scan listing follows
+21:28:21.295  POP3   <--    1 567
+21:28:21.295  POP3   -->  RETR 1
+21:28:21.295  POP3   <--  RETR 1
+21:28:21.295  POP3   -->  +OK 567 octets
+21:28:21.295  POP3   <--  +OK 567 octets
+21:28:21.295  POP3   -->  <message 1, 567 octets, terminated by '.'>
+21:28:21.339  POP3    *   message 1: 18 lines
+21:28:21.339  POP3   <--    | Return-Path: <user1@cnclab.local>
+21:28:21.339  POP3   <--    | Received: from client.cnclab.local by cnclab.local
+21:28:21.339  POP3   <--    |         for <user2@cnclab.local>; Fri, 11 Dec 2026 15:58:20 -0000
+21:28:21.339  POP3   <--    | From: <user1@cnclab.local>
+21:28:21.339  POP3   <--    | To: <user2@cnclab.local>
+21:28:21.339  POP3   <--    | Subject: Application Layer project
+21:28:21.339  POP3   <--    | Date: Fri, 11 Dec 2026 15:58:20 -0000
+21:28:21.339  POP3   <--    | Message-ID: <179700470091.2047.5039489367423743370@cnclab.local>
+21:28:21.339  POP3   <--    | MIME-Version: 1.0
+21:28:21.339  POP3   <--    | Content-Type: text/plain; charset=utf-8
+21:28:21.339  POP3   <--    | 
+21:28:21.339  POP3   <--    | Hello user2,
+21:28:21.339  POP3   <--    | 
+21:28:21.339  POP3   <--    | This message travelled over a hand-written SMTP implementation
+21:28:21.339  POP3   <--    | and will be collected over a hand-written POP3 implementation.
+21:28:21.339  POP3   <--    | 
+21:28:21.339  POP3   <--    | -- user1
+21:28:21.339  POP3   <--    | 
+21:28:21.339  POP3   -->  NOOP
+21:28:21.339  POP3   <--  NOOP
+21:28:21.339  POP3   -->  +OK
+21:28:21.339  POP3   <--  +OK
+21:28:21.340  POP3   -->  QUIT
+21:28:21.340  POP3   <--  QUIT
+21:28:21.340  POP3   -->  +OK signing off
+21:28:21.340  POP3    *   closed 127.0.0.1:56374
+21:28:21.340  POP3   <--  +OK signing off
+21:28:21.340  POP3    *   === 2. wrong password is refused ===
+21:28:21.340  POP3    *   connection from 127.0.0.1:56390
+21:28:21.340  POP3   -->  +OK CNC-AppLayer POP3 server ready
+21:28:21.340  POP3   <--  +OK CNC-AppLayer POP3 server ready
+21:28:21.340  POP3   -->  USER user1
+21:28:21.340  POP3   <--  USER user1
+21:28:21.340  POP3   -->  +OK mailbox user1 - send PASS
+21:28:21.340  POP3   <--  +OK mailbox user1 - send PASS
+21:28:21.340  POP3   -->  PASS ********
+21:28:21.340  POP3   <--  PASS ********
+21:28:21.340  POP3   -->  -ERR invalid password
+21:28:21.341  POP3   <--  -ERR invalid password
+21:28:21.341  POP3   -->  STAT
+21:28:21.341  POP3   <--  STAT
+21:28:21.341  POP3   -->  -ERR authenticate first
+21:28:21.341  POP3   <--  -ERR authenticate first
+21:28:21.341  POP3   -->  QUIT
+21:28:21.341  POP3   <--  QUIT
+21:28:21.341  POP3   -->  -ERR authenticate first
+21:28:21.341  POP3   <--  -ERR authenticate first
+21:28:21.341  POP3    *   === 3. user1 reads the reply, then deletes it ===
+21:28:21.341  POP3    *   closed 127.0.0.1:56390
+21:28:21.341  POP3    *   connection from 127.0.0.1:56402
+21:28:21.341  POP3   -->  +OK CNC-AppLayer POP3 server ready
+21:28:21.341  POP3   <--  +OK CNC-AppLayer POP3 server ready
+21:28:21.341  POP3   -->  USER user1
+21:28:21.341  POP3   <--  USER user1
+21:28:21.341  POP3   -->  +OK mailbox user1 - send PASS
+21:28:21.341  POP3   <--  +OK mailbox user1 - send PASS
+21:28:21.341  POP3   -->  PASS ********
+21:28:21.341  POP3   <--  PASS ********
+21:28:21.342  POP3   -->  +OK mailbox locked, 1 messages (471 octets)
+21:28:21.342  POP3   <--  +OK mailbox locked, 1 messages (471 octets)
+21:28:21.342  POP3   -->  STAT
+21:28:21.342  POP3   <--  STAT
+21:28:21.342  POP3   -->  +OK 1 471
+21:28:21.342  POP3   <--  +OK 1 471
+21:28:21.342  POP3   -->  RETR 1
+21:28:21.342  POP3   <--  RETR 1
+21:28:21.342  POP3   -->  +OK 471 octets
+21:28:21.342  POP3   <--  +OK 471 octets
+21:28:21.342  POP3   -->  <message 1, 471 octets, terminated by '.'>
+21:28:21.383  POP3    *   message 1: 14 lines
+21:28:21.383  POP3   <--    | Return-Path: <user2@cnclab.local>
+21:28:21.383  POP3   <--    | Received: from client.cnclab.local by cnclab.local
+21:28:21.383  POP3   <--    |         for <user1@cnclab.local>; Fri, 11 Dec 2026 15:58:21 -0000
+21:28:21.383  POP3   <--    | From: <user2@cnclab.local>
+21:28:21.383  POP3   <--    | To: <user1@cnclab.local>
+21:28:21.383  POP3   <--    | Subject: Re: Application Layer project
+21:28:21.383  POP3   <--    | Date: Fri, 11 Dec 2026 15:58:21 -0000
+21:28:21.383  POP3   <--    | Message-ID: <179700470100.2047.4186352469096295424@cnclab.local>
+21:28:21.383  POP3   <--    | MIME-Version: 1.0
+21:28:21.383  POP3   <--    | Content-Type: text/plain; charset=utf-8
+21:28:21.383  POP3   <--    | 
+21:28:21.383  POP3   <--    | Got it. The SMTP/POP3 pair works end to end.
+21:28:21.383  POP3   <--    | -- user2
+21:28:21.383  POP3   <--    | 
+21:28:21.383  POP3   -->  DELE 1
+21:28:21.383  POP3   <--  DELE 1
+21:28:21.383  POP3   -->  +OK message 1 marked for deletion
+21:28:21.384  POP3   <--  +OK message 1 marked for deletion
+21:28:21.384  POP3   -->  STAT
+21:28:21.384  POP3   <--  STAT
+21:28:21.384  POP3   -->  +OK 0 0
+21:28:21.384  POP3   <--  +OK 0 0
+21:28:21.384  POP3   -->  QUIT
+21:28:21.384  POP3   <--  QUIT
+21:28:21.384  POP3    *   deleted message 1 from the mailbox
+21:28:21.384  POP3   -->  +OK signing off
+21:28:21.384  POP3    *   closed 127.0.0.1:56402
+21:28:21.384  POP3   <--  +OK signing off
+21:28:21.384  POP3    *   mailbox updated on QUIT - the message is really gone
+
+======================================================================
+   TELNET  DEMONSTRATION
+======================================================================
+21:28:21.585  TELNET  *   === 1. connect and negotiate options ===
+21:28:21.585  TELNET  *   connection from 127.0.0.1:45560
+21:28:21.586  TELNET -->  IAC WILL ECHO | IAC WILL SUPPRESS-GO-AHEAD | IAC DO NAWS
+21:28:21.586  TELNET -->  Username:
+21:28:22.187  TELNET <--  IAC WILL ECHO
+21:28:22.187  TELNET <--  IAC WILL SUPPRESS-GO-AHEAD
+21:28:22.187  TELNET <--  IAC DO NAWS
+21:28:22.187  TELNET -->  IAC DO ECHO
+21:28:22.187  TELNET <--  IAC DO ECHO  (option negotiation)
+21:28:22.187  TELNET -->  IAC DO SUPPRESS-GO-AHEAD
+21:28:22.187  TELNET <--  IAC DO SUPPRESS-GO-AHEAD  (option negotiation)
+21:28:22.187  TELNET -->  IAC WONT NAWS
+21:28:22.187  TELNET <--  IAC WONT NAWS  (option negotiation)
+21:28:22.187  TELNET <--  *************************************************************
+21:28:22.187  TELNET <--  *   SMVDU - Computer Network and Communications Laboratory   *
+21:28:22.187  TELNET <--  *   Application Layer Project : TELNET / NVT demonstration   *
+21:28:22.187  TELNET <--  *   Unauthorised access is prohibited.                       *
+21:28:22.187  TELNET <--  *************************************************************
+21:28:22.187  TELNET <--  User Access Verification
+21:28:22.187  TELNET <--  Username: 
+21:28:22.187  TELNET  *   === 2. log in ===
+21:28:22.187  TELNET -->  admin
+21:28:22.188  TELNET <--  username = admin
+21:28:22.188  TELNET -->  Password:
+21:28:22.588  TELNET <--  Password: 
+21:28:22.588  TELNET -->  ********
+21:28:22.589  TELNET <--  password = ********
+21:28:22.589  TELNET  *   user 'admin' authenticated from 127.0.0.1
+21:28:22.989  TELNET <--  R1>
+21:28:22.989  TELNET  *   === 3. run commands on the remote device ===
+21:28:22.989  TELNET -->  show ip interface brief
+21:28:22.989  TELNET <--  show ip interface brief
+21:28:22.990  TELNET -->  <260 bytes of command output>
+21:28:23.390  TELNET <--  Interface              IP-Address      OK? Method Status    Protocol
+21:28:23.390  TELNET <--  GigabitEthernet0/0     192.168.1.1     YES manual up        up
+21:28:23.390  TELNET <--  GigabitEthernet0/1     192.168.2.1     YES manual up        up
+21:28:23.390  TELNET <--  Vlan1                  unassigned      YES unset  admin down down
+21:28:23.390  TELNET <--  R1>
+21:28:23.391  TELNET -->  show ip route
+21:28:23.391  TELNET <--  show ip route
+21:28:23.391  TELNET -->  <205 bytes of command output>
+21:28:23.791  TELNET <--  Codes: C - connected, S - static, R - RIP
+21:28:23.791  TELNET <--  C    192.168.1.0/24 is directly connected, GigabitEthernet0/0
+21:28:23.791  TELNET <--  C    192.168.2.0/24 is directly connected, GigabitEthernet0/1
+21:28:23.791  TELNET <--  S*   0.0.0.0/0 [1/0] via 192.168.2.254
+21:28:23.791  TELNET <--  R1>
+21:28:23.792  TELNET -->  show run
+21:28:23.792  TELNET <--  show run
+21:28:23.792  TELNET -->  <36 bytes of command output>
+21:28:24.193  TELNET <--  % Invalid input - use 'enable' first
+21:28:24.193  TELNET <--  R1>
+21:28:24.193  TELNET -->  enable
+21:28:24.193  TELNET <--  enable
+21:28:24.593  TELNET <--  R1#
+21:28:24.594  TELNET -->  show run
+21:28:24.594  TELNET <--  show run
+21:28:24.594  TELNET -->  <320 bytes of command output>
+21:28:24.995  TELNET <--  Building configuration...
+21:28:24.995  TELNET <--  Current configuration : 612 bytes
+21:28:24.995  TELNET <--  !
+21:28:24.995  TELNET <--  version 15.1
+21:28:24.995  TELNET <--  hostname R1
+21:28:24.995  TELNET <--  !
+21:28:24.995  TELNET <--  interface GigabitEthernet0/0
+21:28:24.995  TELNET <--   ip address 192.168.1.1 255.255.255.0
+21:28:24.995  TELNET <--   no shutdown
+21:28:24.995  TELNET <--  !
+21:28:24.995  TELNET <--  interface GigabitEthernet0/1
+21:28:24.995  TELNET <--   ip address 192.168.2.1 255.255.255.0
+21:28:24.995  TELNET <--   no shutdown
+21:28:24.995  TELNET <--  !
+21:28:24.995  TELNET <--  ip route 0.0.0.0 0.0.0.0 192.168.2.254
+21:28:24.995  TELNET <--  !
+21:28:24.995  TELNET <--  line vty 0 4
+21:28:24.995  TELNET <--   login
+21:28:24.995  TELNET <--  !
+21:28:24.995  TELNET <--  end
+21:28:24.995  TELNET <--  R1#
+21:28:24.995  TELNET -->  ping 192.168.2.254
+21:28:24.995  TELNET <--  ping 192.168.2.254
+21:28:24.995  TELNET -->  <176 bytes of command output>
+21:28:25.396  TELNET <--  Type escape sequence to abort.
+21:28:25.396  TELNET <--  Sending 5, 100-byte ICMP Echos to 192.168.2.254, timeout is 2 seconds:
+21:28:25.396  TELNET <--  !!!!!
+21:28:25.396  TELNET <--  Success rate is 100 percent (5/5), round-trip min/avg/max = 1/2/4 ms
+21:28:25.396  TELNET <--  R1#
+21:28:25.396  TELNET -->  show users
+21:28:25.396  TELNET <--  show users
+21:28:25.396  TELNET -->  <109 bytes of command output>
+21:28:25.797  TELNET <--      Line       User       Host(s)      Idle Location
+21:28:25.797  TELNET <--  *  0 vty 0    admin      idle         00:00:00 127.0.0.1
+21:28:25.797  TELNET <--  R1#
+21:28:25.797  TELNET -->  frobnicate
+21:28:25.797  TELNET <--  frobnicate
+21:28:25.797  TELNET -->  <55 bytes of command output>
+21:28:26.198  TELNET <--  % Unknown command: 'frobnicate'   (type ? for the list)
+21:28:26.198  TELNET <--  R1#
+21:28:26.198  TELNET  *   === 4. close the session ===
+21:28:26.198  TELNET -->  exit
+21:28:26.198  TELNET <--  exit
+21:28:26.198  TELNET -->  Connection closed by foreign host.
+21:28:26.198  TELNET <--  Connection closed by foreign host.
+21:28:26.198  TELNET  *   closed 127.0.0.1:45560
+
+======================================================================
+   DHCP  DEMONSTRATION
+======================================================================
+21:28:26.399  DHCP    *   === 1. first client performs DORA ===
+21:28:26.399  DHCP    *   DISCOVER bytes on the wire (first 160):
+21:28:26.400  DHCP   -->  DHCPDISCOVER (broadcast) from 00:1a:2b:3c:4d:5e (xid 0x4117b77a)
+21:28:26.400  DHCP   <--  DHCPDISCOVER from 00:1a:2b:3c:4d:5e (xid 0x4117b77a)
+21:28:26.401  DHCP    *   decoded packet:
+21:28:26.401  DHCP   -->  DHCPOFFER 192.168.50.100 to 00:1a:2b:3c:4d:5e
+21:28:26.401  DHCP    *   offer bytes on the wire (first 160):
+21:28:26.401  DHCP   <--  DHCPOFFER  yiaddr=192.168.50.100  server=127.0.0.1
+21:28:26.401  DHCP   -->  DHCPREQUEST for 192.168.50.100 from 00:1a:2b:3c:4d:5e (xid 0x4117b77a)
+21:28:26.401  DHCP   <--  DHCPREQUEST from 00:1a:2b:3c:4d:5e (xid 0x4117b77a)
+21:28:26.401  DHCP    *   decoded packet:
+21:28:26.401  DHCP   -->  DHCPACK 192.168.50.100 to 00:1a:2b:3c:4d:5e, lease 86400s
+21:28:26.401  DHCP   <--  DHCPACK - lease granted
+21:28:26.401  DHCP    *   --- ipconfig /all equivalent -------------------
+21:28:26.401  DHCP    *      Host Name . . . . . : PC0
+21:28:26.401  DHCP    *      Physical Address. . : 00:1a:2b:3c:4d:5e
+21:28:26.401  DHCP    *      DHCP Enabled. . . . : Yes
+21:28:26.401  DHCP    *      IPv4 Address. . . . : 192.168.50.100
+21:28:26.401  DHCP    *      Subnet Mask . . . . : 255.255.255.0
+21:28:26.401  DHCP    *      Default Gateway . . : 192.168.50.1
+21:28:26.401  DHCP    *      DHCP Server . . . . : 127.0.0.1
+21:28:26.401  DHCP    *      DNS Servers . . . . : 192.168.50.1
+21:28:26.401  DHCP    *      Lease Time. . . . . : 86400 seconds
+21:28:26.402  DHCP    *   -----------------------------------------------
+21:28:26.402  DHCP    *   === 2. a second client gets the NEXT address ===
+21:28:26.402  DHCP    *   DISCOVER bytes on the wire (first 160):
+21:28:26.402  DHCP   -->  DHCPDISCOVER (broadcast) from 00:1a:2b:3c:4d:5f (xid 0xecd59eca)
+21:28:26.402  DHCP   <--  DHCPDISCOVER from 00:1a:2b:3c:4d:5f (xid 0xecd59eca)
+21:28:26.402  DHCP    *   decoded packet:
+21:28:26.402  DHCP   -->  DHCPOFFER 192.168.50.101 to 00:1a:2b:3c:4d:5f
+21:28:26.402  DHCP    *   offer bytes on the wire (first 160):
+21:28:26.402  DHCP   <--  DHCPOFFER  yiaddr=192.168.50.101  server=127.0.0.1
+21:28:26.402  DHCP   -->  DHCPREQUEST for 192.168.50.101 from 00:1a:2b:3c:4d:5f (xid 0xecd59eca)
+21:28:26.402  DHCP   <--  DHCPREQUEST from 00:1a:2b:3c:4d:5f (xid 0xecd59eca)
+21:28:26.402  DHCP    *   decoded packet:
+21:28:26.402  DHCP   -->  DHCPACK 192.168.50.101 to 00:1a:2b:3c:4d:5f, lease 86400s
+21:28:26.402  DHCP   <--  DHCPACK - lease granted
+21:28:26.402  DHCP    *   --- ipconfig /all equivalent -------------------
+21:28:26.403  DHCP    *      Host Name . . . . . : PC1
+21:28:26.403  DHCP    *      Physical Address. . : 00:1a:2b:3c:4d:5f
+21:28:26.403  DHCP    *      DHCP Enabled. . . . : Yes
+21:28:26.403  DHCP    *      IPv4 Address. . . . : 192.168.50.101
+21:28:26.403  DHCP    *      Subnet Mask . . . . : 255.255.255.0
+21:28:26.403  DHCP    *      Default Gateway . . : 192.168.50.1
+21:28:26.403  DHCP    *      DHCP Server . . . . : 127.0.0.1
+21:28:26.403  DHCP    *      DNS Servers . . . . : 192.168.50.1
+21:28:26.403  DHCP    *      Lease Time. . . . . : 86400 seconds
+21:28:26.403  DHCP    *   -----------------------------------------------
+21:28:26.403  DHCP    *   === 3. the same client asks again - same lease back ===
+21:28:26.403  DHCP    *   DISCOVER bytes on the wire (first 160):
+21:28:26.403  DHCP   -->  DHCPDISCOVER (broadcast) from 00:1a:2b:3c:4d:5e (xid 0x3dd78922)
+21:28:26.403  DHCP   <--  DHCPDISCOVER from 00:1a:2b:3c:4d:5e (xid 0x3dd78922)
+21:28:26.403  DHCP    *   decoded packet:
+21:28:26.403  DHCP   -->  DHCPOFFER 192.168.50.100 to 00:1a:2b:3c:4d:5e
+21:28:26.403  DHCP    *   offer bytes on the wire (first 160):
+21:28:26.403  DHCP   <--  DHCPOFFER  yiaddr=192.168.50.100  server=127.0.0.1
+21:28:26.403  DHCP   -->  DHCPREQUEST for 192.168.50.100 from 00:1a:2b:3c:4d:5e (xid 0x3dd78922)
+21:28:26.403  DHCP   <--  DHCPREQUEST from 00:1a:2b:3c:4d:5e (xid 0x3dd78922)
+21:28:26.403  DHCP    *   decoded packet:
+21:28:26.403  DHCP   -->  DHCPACK 192.168.50.100 to 00:1a:2b:3c:4d:5e, lease 86400s
+21:28:26.403  DHCP   <--  DHCPACK - lease granted
+21:28:26.403  DHCP    *   --- ipconfig /all equivalent -------------------
+21:28:26.403  DHCP    *      Host Name . . . . . : PC0
+21:28:26.403  DHCP    *      Physical Address. . : 00:1a:2b:3c:4d:5e
+21:28:26.403  DHCP    *      DHCP Enabled. . . . : Yes
+21:28:26.403  DHCP    *      IPv4 Address. . . . : 192.168.50.100
+21:28:26.403  DHCP    *      Subnet Mask . . . . : 255.255.255.0
+21:28:26.403  DHCP    *      Default Gateway . . : 192.168.50.1
+21:28:26.403  DHCP    *      DHCP Server . . . . : 127.0.0.1
+21:28:26.403  DHCP    *      DNS Servers . . . . : 192.168.50.1
+21:28:26.403  DHCP    *      Lease Time. . . . . : 86400 seconds
+21:28:26.403  DHCP    *   -----------------------------------------------
+21:28:26.403  DHCP    *   === 4. requesting an address that was never offered -> NAK ===
+21:28:26.403  DHCP   -->  DHCPREQUEST for 192.168.50.200 from 00:aa:bb:cc:dd:ee (xid 0x9b878bed)
+21:28:26.404  DHCP   <--  DHCPREQUEST from 00:aa:bb:cc:dd:ee (xid 0x9b878bed)
+21:28:26.404  DHCP    *   decoded packet:
+21:28:26.404  DHCP   -->  DHCPNAK to 00:aa:bb:cc:dd:ee - 192.168.50.200 was never offered
+21:28:26.404  DHCP    *   === 5. release the first address ===
+21:28:26.404  DHCP   -->  DHCPRELEASE 192.168.50.100 from 00:1a:2b:3c:4d:5e (xid 0x4117b77a)
+21:28:26.404  DHCP   <--  DHCPRELEASE from 00:1a:2b:3c:4d:5e (xid 0x4117b77a)
+21:28:26.404  DHCP    *   decoded packet:
+21:28:26.404  DHCP    *   DHCPRELEASE - 192.168.50.100 returned to the pool
+
+======================================================================
+   HTTPS  DEMONSTRATION
+======================================================================
+21:28:26.607  HTTPS   *   === 1. GET /index.html over TLS (certificate verified) ===
+21:28:26.608  HTTPS   *   connection from 127.0.0.1:37500
+21:28:26.610  HTTPS  -->  GET /index.html HTTP/1.1
+21:28:26.610  HTTPS  -->  Host: 127.0.0.1:8443
+21:28:26.610  HTTPS  -->  Connection: close
+21:28:26.610  HTTPS  -->  
+21:28:26.610  HTTPS   *   TLS established: TLSv1.3 / TLS_AES_256_GCM_SHA384
+21:28:26.610  HTTPS  <--  GET /index.html HTTP/1.1
+21:28:26.610  HTTPS  <--  Host: 127.0.0.1:8443
+21:28:26.610  HTTPS  <--  Connection: close
+21:28:26.610  HTTPS  -->  HTTP/1.1 200 OK
+21:28:26.610  HTTPS  -->  Date: Fri, 11 Dec 2026 15:58:26 GMT
+21:28:26.610  HTTPS  -->  Server: CNC-AppLayer/1.0 (Python sockets)
+21:28:26.610  HTTPS  -->  Content-Type: text/html
+21:28:26.610  HTTPS  -->  Content-Length: 979
+21:28:26.610  HTTPS  -->  Connection: close
+21:28:26.610  HTTPS  -->  <979 byte body>
+21:28:26.610  HTTPS   *   closed 127.0.0.1:37500
+21:28:26.611  HTTPS  <--  HTTP/1.1 200 OK; verified TLSv1.3 / TLS_AES_256_GCM_SHA384
+21:28:26.611  HTTPS   *     HTTP/1.1 200 OK | 4.1 ms | 979 body bytes
+21:28:26.611  HTTPS   *     TLS: TLSv1.3 / TLS_AES_256_GCM_SHA384 | certificate verified (CN=localhost, valid until Mar 15 15:58:19 2029 GMT)
+21:28:26.611  HTTPS   *     
+21:28:26.611  HTTPS   *     HTTP/1.1 200 OK
+21:28:26.611  HTTPS   *     Date: Fri, 11 Dec 2026 15:58:26 GMT
+21:28:26.611  HTTPS   *     Server: CNC-AppLayer/1.0 (Python sockets)
+21:28:26.611  HTTPS   *     Content-Type: text/html
+21:28:26.611  HTTPS   *     Content-Length: 979
+21:28:26.611  HTTPS   *   === 2. GET a missing page - 404 travels inside TLS too ===
+21:28:26.612  HTTPS   *   connection from 127.0.0.1:37508
+21:28:26.613  HTTPS  -->  GET /nothing.html HTTP/1.1
+21:28:26.613  HTTPS  -->  Host: 127.0.0.1:8443
+21:28:26.613  HTTPS  -->  Connection: close
+21:28:26.613  HTTPS  -->  
+21:28:26.613  HTTPS   *   TLS established: TLSv1.3 / TLS_AES_256_GCM_SHA384
+21:28:26.613  HTTPS  <--  GET /nothing.html HTTP/1.1
+21:28:26.613  HTTPS  <--  Host: 127.0.0.1:8443
+21:28:26.613  HTTPS  <--  Connection: close
+21:28:26.613  HTTPS  -->  HTTP/1.1 404 Not Found
+21:28:26.613  HTTPS  -->  Date: Fri, 11 Dec 2026 15:58:26 GMT
+21:28:26.614  HTTPS  -->  Server: CNC-AppLayer/1.0 (Python sockets)
+21:28:26.614  HTTPS  -->  Content-Type: text/html
+21:28:26.614  HTTPS  -->  Content-Length: 83
+21:28:26.614  HTTPS  -->  Connection: close
+21:28:26.614  HTTPS  -->  <83 byte body>
+21:28:26.614  HTTPS   *   closed 127.0.0.1:37508
+21:28:26.614  HTTPS  <--  HTTP/1.1 404 Not Found; verified TLSv1.3 / TLS_AES_256_GCM_SHA384
+21:28:26.614  HTTPS   *     HTTP/1.1 404 Not Found | 2.8 ms | 83 body bytes
+21:28:26.614  HTTPS   *     TLS: TLSv1.3 / TLS_AES_256_GCM_SHA384 | certificate verified (CN=localhost, valid until Mar 15 15:58:19 2029 GMT)
+21:28:26.614  HTTPS   *   === 3. POST a form over TLS ===
+21:28:26.614  HTTPS   *   connection from 127.0.0.1:37516
+21:28:26.616  HTTPS  -->  POST /submit HTTP/1.1
+21:28:26.616  HTTPS  -->  Host: 127.0.0.1:8443
+21:28:26.616  HTTPS  -->  Connection: close
+21:28:26.616  HTTPS  -->  Content-Type: application/x-www-form-urlencoded
+21:28:26.616  HTTPS  -->  Content-Length: 21
+21:28:26.616  HTTPS  -->  
+21:28:26.616  HTTPS   *   TLS established: TLSv1.3 / TLS_AES_256_GCM_SHA384
+21:28:26.616  HTTPS  <--  POST /submit HTTP/1.1
+21:28:26.616  HTTPS  <--  Host: 127.0.0.1:8443
+21:28:26.616  HTTPS  <--  Connection: close
+21:28:26.616  HTTPS  <--  Content-Type: application/x-www-form-urlencoded
+21:28:26.616  HTTPS  <--  Content-Length: 21
+21:28:26.616  HTTPS   *   POST body parsed: {'name': ['Group'], 'course': ['CNC']}
+21:28:26.617  HTTPS  -->  HTTP/1.1 201 Created
+21:28:26.617  HTTPS  -->  Date: Fri, 11 Dec 2026 15:58:26 GMT
+21:28:26.617  HTTPS  -->  Server: CNC-AppLayer/1.0 (Python sockets)
+21:28:26.617  HTTPS  -->  Content-Type: text/html
+21:28:26.617  HTTPS  -->  Content-Length: 154
+21:28:26.617  HTTPS  -->  Connection: close
+21:28:26.617  HTTPS  -->  <154 byte body>
+21:28:26.617  HTTPS   *   closed 127.0.0.1:37516
+21:28:26.617  HTTPS  <--  HTTP/1.1 201 Created; verified TLSv1.3 / TLS_AES_256_GCM_SHA384
+21:28:26.617  HTTPS   *     HTTP/1.1 201 Created | 3.1 ms | 154 body bytes
+21:28:26.617  HTTPS   *     TLS: TLSv1.3 / TLS_AES_256_GCM_SHA384 | certificate verified (CN=localhost, valid until Mar 15 15:58:19 2029 GMT)
+
+======================================================================
+   FTPS  DEMONSTRATION
+======================================================================
+21:28:26.818  FTPS    *   === 1. AUTH TLS, login, PBSZ 0 / PROT P, protected LIST ===
+21:28:26.819  FTPS    *   connection from 127.0.0.1:33974
+21:28:26.820  FTPS   -->  220 CNC Application Layer FTP service ready
+21:28:26.820  FTPS   <--  AUTH TLS
+21:28:26.820  FTPS   -->  234 AUTH TLS successful; begin TLS negotiation
+21:28:26.822  FTPS    *   control channel secured: TLSv1.3 / TLS_AES_256_GCM_SHA384
+21:28:26.822  FTPS   <--  USER student
+21:28:26.822  FTPS   -->  331 User name okay, need password
+21:28:26.863  FTPS   <--  PASS ********
+21:28:26.863  FTPS   -->  230 User logged in, proceed
+21:28:26.863  FTPS   <--  PBSZ 0
+21:28:26.863  FTPS   -->  200 PBSZ=0
+21:28:26.863  FTPS   <--  PROT P
+21:28:26.863  FTPS   -->  200 Protection level set to P (private: data channel encrypted)
+21:28:26.863  FTPS   <--  TYPE A
+21:28:26.863  FTPS   -->  200 Type set to A (ASCII)
+21:28:26.863  FTPS   <--  PASV
+21:28:26.864  FTPS   -->  227 Entering Passive Mode (127,0,0,1,136,27)
+21:28:26.864  FTPS    *   data channel waiting on 127.0.0.1:34843
+21:28:26.864  FTPS   <--  LIST
+21:28:26.864  FTPS    *   passive-mode data connection from 127.0.0.1:48376
+21:28:26.864  FTPS   -->  150 Opening data connection for file list
+21:28:26.866  FTPS    *   data channel protected (PROT P): TLSv1.3
+21:28:26.907  FTPS    *   sent listing (190 bytes) on the data channel
+21:28:26.907  FTPS   -->  226 Transfer complete
+21:28:26.907  FTPS   <--  QUIT
+21:28:26.907  FTPS   -->  221 Goodbye
+21:28:26.907  FTPS    *   closed 127.0.0.1:33974
+21:28:26.907  FTPS    *     Verified certificate | TLSv1.3 / TLS_AES_256_GCM_SHA384
+21:28:26.907  FTPS    *     PROT P (encrypted data channel)
+21:28:26.907  FTPS    *     -rw-r--r-- 1 ftp ftp        160 Dec 10 00:00 readme.txt
+21:28:26.907  FTPS    *     -rw-r--r-- 1 ftp ftp         93 Dec 10 00:00 router-config.txt
+21:28:26.907  FTPS    *     -rw-r--r-- 1 ftp ftp         88 Dec 10 00:00 uploaded_by_client.txt
+21:28:26.907  FTPS    *   === 2. Protected download of readme.txt ===
+21:28:26.908  FTPS    *   connection from 127.0.0.1:33976
+21:28:26.909  FTPS   -->  220 CNC Application Layer FTP service ready
+21:28:26.909  FTPS   <--  AUTH TLS
+21:28:26.909  FTPS   -->  234 AUTH TLS successful; begin TLS negotiation
+21:28:26.911  FTPS    *   control channel secured: TLSv1.3 / TLS_AES_256_GCM_SHA384
+21:28:26.911  FTPS   <--  USER student
+21:28:26.911  FTPS   -->  331 User name okay, need password
+21:28:26.955  FTPS   <--  PASS ********
+21:28:26.955  FTPS   -->  230 User logged in, proceed
+21:28:26.955  FTPS   <--  PBSZ 0
+21:28:26.955  FTPS   -->  200 PBSZ=0
+21:28:26.955  FTPS   <--  PROT P
+21:28:26.955  FTPS   -->  200 Protection level set to P (private: data channel encrypted)
+21:28:26.955  FTPS   <--  TYPE I
+21:28:26.955  FTPS   -->  200 Type set to I (BINARY)
+21:28:26.956  FTPS   <--  PASV
+21:28:26.956  FTPS   -->  227 Entering Passive Mode (127,0,0,1,169,221)
+21:28:26.956  FTPS    *   data channel waiting on 127.0.0.1:43485
+21:28:26.956  FTPS   <--  RETR readme.txt
+21:28:26.956  FTPS    *   passive-mode data connection from 127.0.0.1:46458
+21:28:26.956  FTPS   -->  150 Opening I mode data connection for readme.txt (160 bytes)
+21:28:26.958  FTPS    *   data channel protected (PROT P): TLSv1.3
+21:28:26.999  FTPS    *   transferred 160 bytes on the data channel
+21:28:26.999  FTPS   -->  226 Transfer complete
+21:28:26.999  FTPS   <--  QUIT
+21:28:26.999  FTPS   -->  221 Goodbye
+21:28:26.999  FTPS    *   closed 127.0.0.1:33976
+21:28:26.999  FTPS    *     Verified certificate | TLSv1.3 / TLS_AES_256_GCM_SHA384
+21:28:27.000  FTPS    *     PROT P (encrypted data channel)
+21:28:27.000  FTPS    *     226 Transfer complete
+21:28:27.000  FTPS    *     160 bytes | 91.6 ms
+21:28:27.000  FTPS    *     SHA-256: 706787406a31c9c0caf5717e88a940dda684624304c4f38214879cfe0e232dbc
+21:28:27.000  FTPS    *   === 3. Plain FTP login is refused: TLS is mandatory on this port ===
+21:28:27.000  FTPS    *   connection from 127.0.0.1:33978
+21:28:27.000  FTPS   -->  220 CNC Application Layer FTP service ready
+21:28:27.000  FTPS   <--  USER student
+21:28:27.000  FTPS   -->  530 Explicit FTPS: issue AUTH TLS before USER
+21:28:27.001  FTPS   <--  QUIT
+21:28:27.001  FTPS   -->  221 Goodbye
+21:28:27.001  FTPS    *   closed 127.0.0.1:33978
+21:28:27.001  FTPS    *     refused as expected: 530 Explicit FTPS: issue AUTH TLS before USER
+
+======================================================================
+   SSH  DEMONSTRATION
+======================================================================
+21:28:27.201  SSH     *   === 1. show ip route over an encrypted channel (host key pinned) ===
+21:28:27.234  SSH     *   connection from 127.0.0.1:44474
+21:28:27.240  SSH     *   user 'admin' authenticated (password)
+21:28:27.241  SSH    -->  show ip route
+21:28:27.241  SSH     *   key exchange complete, cipher aes128-ctr, MAC hmac-sha2-256
+21:28:27.241  SSH    <--  show ip route
+21:28:27.242  SSH    -->  <205 bytes of encrypted command output>, exit status 0
+21:28:27.283  SSH    <--  exit status 0
+21:28:27.283  SSH     *     Verified SSH host key (ssh-rsa, fingerprint 6d:e8:8b:83:5c:ea:93:97...) | cipher aes128-ctr | MAC hmac-sha2-256
+21:28:27.283  SSH     *     Exit status: 0 | 50 ms
+21:28:27.283  SSH     *     
+21:28:27.283  SSH     *     Codes: C - connected, S - static, R - RIP
+21:28:27.283  SSH     *     
+21:28:27.283  SSH     *     C    192.168.1.0/24 is directly connected, GigabitEthernet0/0
+21:28:27.283  SSH     *     C    192.168.2.0/24 is directly connected, GigabitEthernet0/1
+21:28:27.283  SSH     *     S*   0.0.0.0/0 [1/0] via 192.168.2.254
+21:28:27.283  SSH     *   === 2. an unknown command returns exit status 1 ===
+21:28:27.287  SSH     *   closed 127.0.0.1:44474
+21:28:27.316  SSH     *   connection from 127.0.0.1:44478
+21:28:27.363  SSH     *   user 'admin' authenticated (password)
+21:28:27.364  SSH    -->  format c:
+21:28:27.364  SSH     *   key exchange complete, cipher aes128-ctr, MAC hmac-sha2-256
+21:28:27.364  SSH    <--  format c:
+21:28:27.365  SSH    -->  <59 bytes of encrypted command output>, exit status 1
+21:28:27.407  SSH    <--  exit status 1
+21:28:27.408  SSH     *   closed 127.0.0.1:44478
+21:28:27.408  SSH     *     Verified SSH host key (ssh-rsa, fingerprint 6d:e8:8b:83:5c:ea:93:97...) | cipher aes128-ctr | MAC hmac-sha2-256
+21:28:27.408  SSH     *     Exit status: 1 | 92 ms
+21:28:27.408  SSH     *     
+21:28:27.408  SSH     *     % Unknown command: 'format c:'   (type 'help' for the list)
+21:28:27.408  SSH     *   === 3. a wrong password is rejected ===
+21:28:27.440  SSH     *   connection from 127.0.0.1:44480
+21:28:27.445  SSH     *   authentication failed for 'admin'
+21:28:27.445  SSH     *     rejected as expected: Authentication failed.
+
+======================================================================
+   IMAP  DEMONSTRATION
+======================================================================
+21:28:27.647  IMAP    *   === 0. deliver three messages through SMTP first ===
+21:28:27.653  SMTP    *   connection from 127.0.0.1:47406
+21:28:27.654  SMTP   -->  220 cnclab.local ESMTP CNC-AppLayer ready
+21:28:27.654  SMTP   <--  ehlo [127.0.0.1]
+21:28:27.654  SMTP   -->  250-cnclab.local greets [127.0.0.1]
+21:28:27.654  SMTP   -->  250-SIZE 10485760
+21:28:27.654  SMTP   -->  250-8BITMIME
+21:28:27.654  SMTP   -->  250 HELP
+21:28:27.696  SMTP   <--  mail FROM:<user1@cnclab.local> size=226
+21:28:27.696  SMTP   -->  250 2.1.0 Sender <user1@cnclab.local> OK
+21:28:27.698  SMTP   <--  rcpt TO:<user2@cnclab.local>
+21:28:27.698  SMTP   -->  250 2.1.5 Recipient <user2@cnclab.local> OK
+21:28:27.698  SMTP   <--  data
+21:28:27.698  SMTP   -->  354 Start mail input; end with <CRLF>.<CRLF>
+21:28:27.699  SMTP    *   message body received, 224 bytes, 8 lines
+21:28:27.699  SMTP    *   delivered to mailbox user2/ as 1797004707699.eml
+21:28:27.699  SMTP   -->  250 2.0.0 Ok: queued as 1797004707699
+21:28:27.699  SMTP   <--  QUIT
+21:28:27.699  SMTP   -->  221 2.0.0 Bye
+21:28:27.700  SMTP    *   closed 127.0.0.1:47406
+21:28:27.701  SMTP    *   connection from 127.0.0.1:47408
+21:28:27.701  SMTP   -->  220 cnclab.local ESMTP CNC-AppLayer ready
+21:28:27.701  SMTP   <--  ehlo [127.0.0.1]
+21:28:27.701  SMTP   -->  250-cnclab.local greets [127.0.0.1]
+21:28:27.701  SMTP   -->  250-SIZE 10485760
+21:28:27.701  SMTP   -->  250-8BITMIME
+21:28:27.701  SMTP   -->  250 HELP
+21:28:27.744  SMTP   <--  mail FROM:<user1@cnclab.local> size=226
+21:28:27.744  SMTP   -->  250 2.1.0 Sender <user1@cnclab.local> OK
+21:28:27.744  SMTP   <--  rcpt TO:<user2@cnclab.local>
+21:28:27.744  SMTP   -->  250 2.1.5 Recipient <user2@cnclab.local> OK
+21:28:27.744  SMTP   <--  data
+21:28:27.744  SMTP   -->  354 Start mail input; end with <CRLF>.<CRLF>
+21:28:27.744  SMTP    *   message body received, 224 bytes, 8 lines
+21:28:27.744  SMTP    *   delivered to mailbox user2/ as 1797004707744.eml
+21:28:27.745  SMTP   -->  250 2.0.0 Ok: queued as 1797004707744
+21:28:27.745  SMTP   <--  QUIT
+21:28:27.745  SMTP   -->  221 2.0.0 Bye
+21:28:27.746  SMTP    *   closed 127.0.0.1:47408
+21:28:27.746  SMTP    *   connection from 127.0.0.1:47416
+21:28:27.746  SMTP   -->  220 cnclab.local ESMTP CNC-AppLayer ready
+21:28:27.746  SMTP   <--  ehlo [127.0.0.1]
+21:28:27.747  SMTP   -->  250-cnclab.local greets [127.0.0.1]
+21:28:27.747  SMTP   -->  250-SIZE 10485760
+21:28:27.747  SMTP   -->  250-8BITMIME
+21:28:27.747  SMTP   -->  250 HELP
+21:28:27.791  SMTP   <--  mail FROM:<user1@cnclab.local> size=226
+21:28:27.791  SMTP   -->  250 2.1.0 Sender <user1@cnclab.local> OK
+21:28:27.791  SMTP   <--  rcpt TO:<user2@cnclab.local>
+21:28:27.791  SMTP   -->  250 2.1.5 Recipient <user2@cnclab.local> OK
+21:28:27.792  SMTP   <--  data
+21:28:27.792  SMTP   -->  354 Start mail input; end with <CRLF>.<CRLF>
+21:28:27.792  SMTP    *   message body received, 224 bytes, 8 lines
+21:28:27.792  SMTP    *   delivered to mailbox user2/ as 1797004707792.eml
+21:28:27.792  SMTP   -->  250 2.0.0 Ok: queued as 1797004707792
+21:28:27.792  SMTP   <--  QUIT
+21:28:27.792  SMTP   -->  221 2.0.0 Bye
+21:28:27.792  SMTP    *   closed 127.0.0.1:47416
+21:28:27.792  IMAP    *   === 1. CAPABILITY, LOGIN, SELECT (read-only), SEARCH ALL ===
+21:28:27.795  IMAP    *   connection from 127.0.0.1:53778
+21:28:27.795  IMAP   -->  * OK [CAPABILITY IMAP4rev1] CNC-AppLayer IMAP server ready
+21:28:27.796  IMAP   <--  HBKH0 CAPABILITY
+21:28:27.796  IMAP   -->  * CAPABILITY IMAP4rev1
+21:28:27.796  IMAP   -->  HBKH0 OK CAPABILITY completed
+21:28:27.839  IMAP   <--  HBKH1 LOGIN user2 ********
+21:28:27.839  IMAP   -->  HBKH1 OK LOGIN completed
+21:28:27.839  IMAP   <--  HBKH2 EXAMINE INBOX
+21:28:27.839  IMAP   -->  * 4 EXISTS
+21:28:27.839  IMAP   -->  * 0 RECENT
+21:28:27.839  IMAP   -->  * FLAGS (\Seen)
+21:28:27.839  IMAP   -->  * OK [PERMANENTFLAGS ()] read-only mailbox
+21:28:27.839  IMAP   -->  HBKH2 OK [READ-ONLY] EXAMINE completed
+21:28:27.883  IMAP   <--  HBKH3 SEARCH ALL
+21:28:27.883  IMAP   -->  * SEARCH 1 2 3 4
+21:28:27.883  IMAP   -->  HBKH3 OK SEARCH completed
+21:28:27.927  IMAP   <--  HBKH4 LOGOUT
+21:28:27.927  IMAP   -->  * BYE CNC-AppLayer IMAP server signing off
+21:28:27.927  IMAP   -->  HBKH4 OK LOGOUT completed
+21:28:27.927  IMAP    *   closed 127.0.0.1:53778
+21:28:27.927  IMAP    *     IMAP (plaintext, lab only) | capabilities: IMAP4REV1
+21:28:27.927  IMAP    *     INBOX read-only | 4 messages
+21:28:27.927  IMAP    *     Message numbers: 1 2 3 4
+21:28:27.927  IMAP    *   === 2. FETCH message 1 - the mail stays on the server ===
+21:28:27.928  IMAP    *   connection from 127.0.0.1:53786
+21:28:27.928  IMAP   -->  * OK [CAPABILITY IMAP4rev1] CNC-AppLayer IMAP server ready
+21:28:27.928  IMAP   <--  GCDA0 CAPABILITY
+21:28:27.928  IMAP   -->  * CAPABILITY IMAP4rev1
+21:28:27.928  IMAP   -->  GCDA0 OK CAPABILITY completed
+21:28:27.971  IMAP   <--  GCDA1 LOGIN user2 ********
+21:28:27.971  IMAP   -->  GCDA1 OK LOGIN completed
+21:28:27.971  IMAP   <--  GCDA2 EXAMINE INBOX
+21:28:27.971  IMAP   -->  * 4 EXISTS
+21:28:27.971  IMAP   -->  * 0 RECENT
+21:28:27.971  IMAP   -->  * FLAGS (\Seen)
+21:28:27.971  IMAP   -->  * OK [PERMANENTFLAGS ()] read-only mailbox
+21:28:27.971  IMAP   -->  GCDA2 OK [READ-ONLY] EXAMINE completed
+21:28:28.015  IMAP   <--  GCDA3 SEARCH ALL
+21:28:28.015  IMAP   -->  * SEARCH 1 2 3 4
+21:28:28.015  IMAP   -->  GCDA3 OK SEARCH completed
+21:28:28.059  IMAP   <--  GCDA4 FETCH 1 (RFC822)
+21:28:28.059  IMAP   -->  * 1 FETCH (567 byte message)
+21:28:28.059  IMAP   -->  GCDA4 OK FETCH completed
+21:28:28.103  IMAP   <--  GCDA5 LOGOUT
+21:28:28.103  IMAP   -->  * BYE CNC-AppLayer IMAP server signing off
+21:28:28.103  IMAP   -->  GCDA5 OK LOGOUT completed
+21:28:28.103  IMAP    *   closed 127.0.0.1:53786
+21:28:28.103  IMAP    *     IMAP (plaintext, lab only) | capabilities: IMAP4REV1
+21:28:28.103  IMAP    *     INBOX read-only | 4 messages
+21:28:28.103  IMAP    *     
+21:28:28.103  IMAP    *     Message 1 (567 bytes)
+21:28:28.103  IMAP    *     
+21:28:28.103  IMAP    *     Return-Path: <user1@cnclab.local>
+21:28:28.103  IMAP    *     Received: from client.cnclab.local by cnclab.local
+21:28:28.103  IMAP    *             for <user2@cnclab.local>; Fri, 11 Dec 2026 15:58:20 -0000
+21:28:28.103  IMAP    *     From: <user1@cnclab.local>
+21:28:28.103  IMAP    *     To: <user2@cnclab.local>
+21:28:28.103  IMAP    *     Subject: Application Layer project
+21:28:28.103  IMAP    *     Date: Fri, 11 Dec 2026 15:58:20 -0000
+
+======================================================================
+   IMAPS  DEMONSTRATION
+======================================================================
+21:28:28.304  IMAPS   *   === 1. the same session inside implicit TLS ===
+21:28:28.306  IMAPS   *   connection from 127.0.0.1:58004
+21:28:28.308  IMAPS   *   TLS established: TLSv1.3 / TLS_AES_256_GCM_SHA384
+21:28:28.308  IMAPS  -->  * OK [CAPABILITY IMAP4rev1] CNC-AppLayer IMAP server ready
+21:28:28.351  IMAPS  <--  OFOD0 CAPABILITY
+21:28:28.351  IMAPS  -->  * CAPABILITY IMAP4rev1
+21:28:28.351  IMAPS  -->  OFOD0 OK CAPABILITY completed
+21:28:28.395  IMAPS  <--  OFOD1 LOGIN user2 ********
+21:28:28.395  IMAPS  -->  OFOD1 OK LOGIN completed
+21:28:28.395  IMAPS  <--  OFOD2 EXAMINE INBOX
+21:28:28.395  IMAPS  -->  * 4 EXISTS
+21:28:28.395  IMAPS  -->  * 0 RECENT
+21:28:28.395  IMAPS  -->  * FLAGS (\Seen)
+21:28:28.395  IMAPS  -->  * OK [PERMANENTFLAGS ()] read-only mailbox
+21:28:28.395  IMAPS  -->  OFOD2 OK [READ-ONLY] EXAMINE completed
+21:28:28.439  IMAPS  <--  OFOD3 SEARCH ALL
+21:28:28.439  IMAPS  -->  * SEARCH 1 2 3 4
+21:28:28.439  IMAPS  -->  OFOD3 OK SEARCH completed
+21:28:28.483  IMAPS  <--  OFOD4 LOGOUT
+21:28:28.483  IMAPS  -->  * BYE CNC-AppLayer IMAP server signing off
+21:28:28.483  IMAPS  -->  OFOD4 OK LOGOUT completed
+21:28:28.483  IMAPS   *   closed 127.0.0.1:58004
+21:28:28.483  IMAPS   *     IMAPS (TLS, verified certificate) | capabilities: IMAP4REV1
+21:28:28.484  IMAPS   *     INBOX read-only | 4 messages
+21:28:28.484  IMAPS   *     Message numbers: 1 2 3 4
+21:28:28.484  IMAPS   *   === 2. FETCH over TLS ===
+21:28:28.485  IMAPS   *   connection from 127.0.0.1:58006
+21:28:28.487  IMAPS   *   TLS established: TLSv1.3 / TLS_AES_256_GCM_SHA384
+21:28:28.487  IMAPS  -->  * OK [CAPABILITY IMAP4rev1] CNC-AppLayer IMAP server ready
+21:28:28.532  IMAPS  <--  EMIM0 CAPABILITY
+21:28:28.532  IMAPS  -->  * CAPABILITY IMAP4rev1
+21:28:28.532  IMAPS  -->  EMIM0 OK CAPABILITY completed
+21:28:28.575  IMAPS  <--  EMIM1 LOGIN user2 ********
+21:28:28.576  IMAPS  -->  EMIM1 OK LOGIN completed
+21:28:28.576  IMAPS  <--  EMIM2 EXAMINE INBOX
+21:28:28.577  IMAPS  -->  * 4 EXISTS
+21:28:28.577  IMAPS  -->  * 0 RECENT
+21:28:28.577  IMAPS  -->  * FLAGS (\Seen)
+21:28:28.578  IMAPS  -->  * OK [PERMANENTFLAGS ()] read-only mailbox
+21:28:28.578  IMAPS  -->  EMIM2 OK [READ-ONLY] EXAMINE completed
+21:28:28.619  IMAPS  <--  EMIM3 SEARCH ALL
+21:28:28.619  IMAPS  -->  * SEARCH 1 2 3 4
+21:28:28.619  IMAPS  -->  EMIM3 OK SEARCH completed
+21:28:28.663  IMAPS  <--  EMIM4 FETCH 1 (RFC822)
+21:28:28.663  IMAPS  -->  * 1 FETCH (567 byte message)
+21:28:28.663  IMAPS  -->  EMIM4 OK FETCH completed
+21:28:28.707  IMAPS  <--  EMIM5 LOGOUT
+21:28:28.707  IMAPS  -->  * BYE CNC-AppLayer IMAP server signing off
+21:28:28.707  IMAPS  -->  EMIM5 OK LOGOUT completed
+21:28:28.708  IMAPS   *   closed 127.0.0.1:58006
+21:28:28.708  IMAPS   *     IMAPS (TLS, verified certificate) | capabilities: IMAP4REV1
+21:28:28.708  IMAPS   *     INBOX read-only | 4 messages
+21:28:28.708  IMAPS   *     
+21:28:28.708  IMAPS   *     Message 1 (567 bytes)
+21:28:28.708  IMAPS   *     
+21:28:28.708  IMAPS   *     Return-Path: <user1@cnclab.local>
+21:28:28.708  IMAPS   *     Received: from client.cnclab.local by cnclab.local
+21:28:28.708  IMAPS   *             for <user2@cnclab.local>; Fri, 11 Dec 2026 15:58:20 -0000
+21:28:28.708  IMAPS   *     From: <user1@cnclab.local>
+21:28:28.708  IMAPS   *     To: <user2@cnclab.local>

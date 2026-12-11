@@ -1,0 +1,64 @@
+
+======================================================================
+   IMAPS  DEMONSTRATION
+======================================================================
+21:28:28.304  IMAPS   *   === 1. the same session inside implicit TLS ===
+21:28:28.306  IMAPS   *   connection from 127.0.0.1:58004
+21:28:28.308  IMAPS   *   TLS established: TLSv1.3 / TLS_AES_256_GCM_SHA384
+21:28:28.308  IMAPS  -->  * OK [CAPABILITY IMAP4rev1] CNC-AppLayer IMAP server ready
+21:28:28.351  IMAPS  <--  OFOD0 CAPABILITY
+21:28:28.351  IMAPS  -->  * CAPABILITY IMAP4rev1
+21:28:28.351  IMAPS  -->  OFOD0 OK CAPABILITY completed
+21:28:28.395  IMAPS  <--  OFOD1 LOGIN user2 ********
+21:28:28.395  IMAPS  -->  OFOD1 OK LOGIN completed
+21:28:28.395  IMAPS  <--  OFOD2 EXAMINE INBOX
+21:28:28.395  IMAPS  -->  * 4 EXISTS
+21:28:28.395  IMAPS  -->  * 0 RECENT
+21:28:28.395  IMAPS  -->  * FLAGS (\Seen)
+21:28:28.395  IMAPS  -->  * OK [PERMANENTFLAGS ()] read-only mailbox
+21:28:28.395  IMAPS  -->  OFOD2 OK [READ-ONLY] EXAMINE completed
+21:28:28.439  IMAPS  <--  OFOD3 SEARCH ALL
+21:28:28.439  IMAPS  -->  * SEARCH 1 2 3 4
+21:28:28.439  IMAPS  -->  OFOD3 OK SEARCH completed
+21:28:28.483  IMAPS  <--  OFOD4 LOGOUT
+21:28:28.483  IMAPS  -->  * BYE CNC-AppLayer IMAP server signing off
+21:28:28.483  IMAPS  -->  OFOD4 OK LOGOUT completed
+21:28:28.483  IMAPS   *   closed 127.0.0.1:58004
+21:28:28.483  IMAPS   *     IMAPS (TLS, verified certificate) | capabilities: IMAP4REV1
+21:28:28.484  IMAPS   *     INBOX read-only | 4 messages
+21:28:28.484  IMAPS   *     Message numbers: 1 2 3 4
+21:28:28.484  IMAPS   *   === 2. FETCH over TLS ===
+21:28:28.485  IMAPS   *   connection from 127.0.0.1:58006
+21:28:28.487  IMAPS   *   TLS established: TLSv1.3 / TLS_AES_256_GCM_SHA384
+21:28:28.487  IMAPS  -->  * OK [CAPABILITY IMAP4rev1] CNC-AppLayer IMAP server ready
+21:28:28.532  IMAPS  <--  EMIM0 CAPABILITY
+21:28:28.532  IMAPS  -->  * CAPABILITY IMAP4rev1
+21:28:28.532  IMAPS  -->  EMIM0 OK CAPABILITY completed
+21:28:28.575  IMAPS  <--  EMIM1 LOGIN user2 ********
+21:28:28.576  IMAPS  -->  EMIM1 OK LOGIN completed
+21:28:28.576  IMAPS  <--  EMIM2 EXAMINE INBOX
+21:28:28.577  IMAPS  -->  * 4 EXISTS
+21:28:28.577  IMAPS  -->  * 0 RECENT
+21:28:28.577  IMAPS  -->  * FLAGS (\Seen)
+21:28:28.578  IMAPS  -->  * OK [PERMANENTFLAGS ()] read-only mailbox
+21:28:28.578  IMAPS  -->  EMIM2 OK [READ-ONLY] EXAMINE completed
+21:28:28.619  IMAPS  <--  EMIM3 SEARCH ALL
+21:28:28.619  IMAPS  -->  * SEARCH 1 2 3 4
+21:28:28.619  IMAPS  -->  EMIM3 OK SEARCH completed
+21:28:28.663  IMAPS  <--  EMIM4 FETCH 1 (RFC822)
+21:28:28.663  IMAPS  -->  * 1 FETCH (567 byte message)
+21:28:28.663  IMAPS  -->  EMIM4 OK FETCH completed
+21:28:28.707  IMAPS  <--  EMIM5 LOGOUT
+21:28:28.707  IMAPS  -->  * BYE CNC-AppLayer IMAP server signing off
+21:28:28.707  IMAPS  -->  EMIM5 OK LOGOUT completed
+21:28:28.708  IMAPS   *   closed 127.0.0.1:58006
+21:28:28.708  IMAPS   *     IMAPS (TLS, verified certificate) | capabilities: IMAP4REV1
+21:28:28.708  IMAPS   *     INBOX read-only | 4 messages
+21:28:28.708  IMAPS   *     
+21:28:28.708  IMAPS   *     Message 1 (567 bytes)
+21:28:28.708  IMAPS   *     
+21:28:28.708  IMAPS   *     Return-Path: <user1@cnclab.local>
+21:28:28.708  IMAPS   *     Received: from client.cnclab.local by cnclab.local
+21:28:28.708  IMAPS   *             for <user2@cnclab.local>; Fri, 11 Dec 2026 15:58:20 -0000
+21:28:28.708  IMAPS   *     From: <user1@cnclab.local>
+21:28:28.708  IMAPS   *     To: <user2@cnclab.local>

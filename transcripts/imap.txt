@@ -1,0 +1,122 @@
+
+======================================================================
+   IMAP  DEMONSTRATION
+======================================================================
+21:28:27.647  IMAP    *   === 0. deliver three messages through SMTP first ===
+21:28:27.653  SMTP    *   connection from 127.0.0.1:47406
+21:28:27.654  SMTP   -->  220 cnclab.local ESMTP CNC-AppLayer ready
+21:28:27.654  SMTP   <--  ehlo [127.0.0.1]
+21:28:27.654  SMTP   -->  250-cnclab.local greets [127.0.0.1]
+21:28:27.654  SMTP   -->  250-SIZE 10485760
+21:28:27.654  SMTP   -->  250-8BITMIME
+21:28:27.654  SMTP   -->  250 HELP
+21:28:27.696  SMTP   <--  mail FROM:<user1@cnclab.local> size=226
+21:28:27.696  SMTP   -->  250 2.1.0 Sender <user1@cnclab.local> OK
+21:28:27.698  SMTP   <--  rcpt TO:<user2@cnclab.local>
+21:28:27.698  SMTP   -->  250 2.1.5 Recipient <user2@cnclab.local> OK
+21:28:27.698  SMTP   <--  data
+21:28:27.698  SMTP   -->  354 Start mail input; end with <CRLF>.<CRLF>
+21:28:27.699  SMTP    *   message body received, 224 bytes, 8 lines
+21:28:27.699  SMTP    *   delivered to mailbox user2/ as 1797004707699.eml
+21:28:27.699  SMTP   -->  250 2.0.0 Ok: queued as 1797004707699
+21:28:27.699  SMTP   <--  QUIT
+21:28:27.699  SMTP   -->  221 2.0.0 Bye
+21:28:27.700  SMTP    *   closed 127.0.0.1:47406
+21:28:27.701  SMTP    *   connection from 127.0.0.1:47408
+21:28:27.701  SMTP   -->  220 cnclab.local ESMTP CNC-AppLayer ready
+21:28:27.701  SMTP   <--  ehlo [127.0.0.1]
+21:28:27.701  SMTP   -->  250-cnclab.local greets [127.0.0.1]
+21:28:27.701  SMTP   -->  250-SIZE 10485760
+21:28:27.701  SMTP   -->  250-8BITMIME
+21:28:27.701  SMTP   -->  250 HELP
+21:28:27.744  SMTP   <--  mail FROM:<user1@cnclab.local> size=226
+21:28:27.744  SMTP   -->  250 2.1.0 Sender <user1@cnclab.local> OK
+21:28:27.744  SMTP   <--  rcpt TO:<user2@cnclab.local>
+21:28:27.744  SMTP   -->  250 2.1.5 Recipient <user2@cnclab.local> OK
+21:28:27.744  SMTP   <--  data
+21:28:27.744  SMTP   -->  354 Start mail input; end with <CRLF>.<CRLF>
+21:28:27.744  SMTP    *   message body received, 224 bytes, 8 lines
+21:28:27.744  SMTP    *   delivered to mailbox user2/ as 1797004707744.eml
+21:28:27.745  SMTP   -->  250 2.0.0 Ok: queued as 1797004707744
+21:28:27.745  SMTP   <--  QUIT
+21:28:27.745  SMTP   -->  221 2.0.0 Bye
+21:28:27.746  SMTP    *   closed 127.0.0.1:47408
+21:28:27.746  SMTP    *   connection from 127.0.0.1:47416
+21:28:27.746  SMTP   -->  220 cnclab.local ESMTP CNC-AppLayer ready
+21:28:27.746  SMTP   <--  ehlo [127.0.0.1]
+21:28:27.747  SMTP   -->  250-cnclab.local greets [127.0.0.1]
+21:28:27.747  SMTP   -->  250-SIZE 10485760
+21:28:27.747  SMTP   -->  250-8BITMIME
+21:28:27.747  SMTP   -->  250 HELP
+21:28:27.791  SMTP   <--  mail FROM:<user1@cnclab.local> size=226
+21:28:27.791  SMTP   -->  250 2.1.0 Sender <user1@cnclab.local> OK
+21:28:27.791  SMTP   <--  rcpt TO:<user2@cnclab.local>
+21:28:27.791  SMTP   -->  250 2.1.5 Recipient <user2@cnclab.local> OK
+21:28:27.792  SMTP   <--  data
+21:28:27.792  SMTP   -->  354 Start mail input; end with <CRLF>.<CRLF>
+21:28:27.792  SMTP    *   message body received, 224 bytes, 8 lines
+21:28:27.792  SMTP    *   delivered to mailbox user2/ as 1797004707792.eml
+21:28:27.792  SMTP   -->  250 2.0.0 Ok: queued as 1797004707792
+21:28:27.792  SMTP   <--  QUIT
+21:28:27.792  SMTP   -->  221 2.0.0 Bye
+21:28:27.792  SMTP    *   closed 127.0.0.1:47416
+21:28:27.792  IMAP    *   === 1. CAPABILITY, LOGIN, SELECT (read-only), SEARCH ALL ===
+21:28:27.795  IMAP    *   connection from 127.0.0.1:53778
+21:28:27.795  IMAP   -->  * OK [CAPABILITY IMAP4rev1] CNC-AppLayer IMAP server ready
+21:28:27.796  IMAP   <--  HBKH0 CAPABILITY
+21:28:27.796  IMAP   -->  * CAPABILITY IMAP4rev1
+21:28:27.796  IMAP   -->  HBKH0 OK CAPABILITY completed
+21:28:27.839  IMAP   <--  HBKH1 LOGIN user2 ********
+21:28:27.839  IMAP   -->  HBKH1 OK LOGIN completed
+21:28:27.839  IMAP   <--  HBKH2 EXAMINE INBOX
+21:28:27.839  IMAP   -->  * 4 EXISTS
+21:28:27.839  IMAP   -->  * 0 RECENT
+21:28:27.839  IMAP   -->  * FLAGS (\Seen)
+21:28:27.839  IMAP   -->  * OK [PERMANENTFLAGS ()] read-only mailbox
+21:28:27.839  IMAP   -->  HBKH2 OK [READ-ONLY] EXAMINE completed
+21:28:27.883  IMAP   <--  HBKH3 SEARCH ALL
+21:28:27.883  IMAP   -->  * SEARCH 1 2 3 4
+21:28:27.883  IMAP   -->  HBKH3 OK SEARCH completed
+21:28:27.927  IMAP   <--  HBKH4 LOGOUT
+21:28:27.927  IMAP   -->  * BYE CNC-AppLayer IMAP server signing off
+21:28:27.927  IMAP   -->  HBKH4 OK LOGOUT completed
+21:28:27.927  IMAP    *   closed 127.0.0.1:53778
+21:28:27.927  IMAP    *     IMAP (plaintext, lab only) | capabilities: IMAP4REV1
+21:28:27.927  IMAP    *     INBOX read-only | 4 messages
+21:28:27.927  IMAP    *     Message numbers: 1 2 3 4
+21:28:27.927  IMAP    *   === 2. FETCH message 1 - the mail stays on the server ===
+21:28:27.928  IMAP    *   connection from 127.0.0.1:53786
+21:28:27.928  IMAP   -->  * OK [CAPABILITY IMAP4rev1] CNC-AppLayer IMAP server ready
+21:28:27.928  IMAP   <--  GCDA0 CAPABILITY
+21:28:27.928  IMAP   -->  * CAPABILITY IMAP4rev1
+21:28:27.928  IMAP   -->  GCDA0 OK CAPABILITY completed
+21:28:27.971  IMAP   <--  GCDA1 LOGIN user2 ********
+21:28:27.971  IMAP   -->  GCDA1 OK LOGIN completed
+21:28:27.971  IMAP   <--  GCDA2 EXAMINE INBOX
+21:28:27.971  IMAP   -->  * 4 EXISTS
+21:28:27.971  IMAP   -->  * 0 RECENT
+21:28:27.971  IMAP   -->  * FLAGS (\Seen)
+21:28:27.971  IMAP   -->  * OK [PERMANENTFLAGS ()] read-only mailbox
+21:28:27.971  IMAP   -->  GCDA2 OK [READ-ONLY] EXAMINE completed
+21:28:28.015  IMAP   <--  GCDA3 SEARCH ALL
+21:28:28.015  IMAP   -->  * SEARCH 1 2 3 4
+21:28:28.015  IMAP   -->  GCDA3 OK SEARCH completed
+21:28:28.059  IMAP   <--  GCDA4 FETCH 1 (RFC822)
+21:28:28.059  IMAP   -->  * 1 FETCH (567 byte message)
+21:28:28.059  IMAP   -->  GCDA4 OK FETCH completed
+21:28:28.103  IMAP   <--  GCDA5 LOGOUT
+21:28:28.103  IMAP   -->  * BYE CNC-AppLayer IMAP server signing off
+21:28:28.103  IMAP   -->  GCDA5 OK LOGOUT completed
+21:28:28.103  IMAP    *   closed 127.0.0.1:53786
+21:28:28.103  IMAP    *     IMAP (plaintext, lab only) | capabilities: IMAP4REV1
+21:28:28.103  IMAP    *     INBOX read-only | 4 messages
+21:28:28.103  IMAP    *     
+21:28:28.103  IMAP    *     Message 1 (567 bytes)
+21:28:28.103  IMAP    *     
+21:28:28.103  IMAP    *     Return-Path: <user1@cnclab.local>
+21:28:28.103  IMAP    *     Received: from client.cnclab.local by cnclab.local
+21:28:28.103  IMAP    *             for <user2@cnclab.local>; Fri, 11 Dec 2026 15:58:20 -0000
+21:28:28.103  IMAP    *     From: <user1@cnclab.local>
+21:28:28.103  IMAP    *     To: <user2@cnclab.local>
+21:28:28.103  IMAP    *     Subject: Application Layer project
+21:28:28.103  IMAP    *     Date: Fri, 11 Dec 2026 15:58:20 -0000

@@ -1,0 +1,79 @@
+
+======================================================================
+   FTPS  DEMONSTRATION
+======================================================================
+21:28:26.818  FTPS    *   === 1. AUTH TLS, login, PBSZ 0 / PROT P, protected LIST ===
+21:28:26.819  FTPS    *   connection from 127.0.0.1:33974
+21:28:26.820  FTPS   -->  220 CNC Application Layer FTP service ready
+21:28:26.820  FTPS   <--  AUTH TLS
+21:28:26.820  FTPS   -->  234 AUTH TLS successful; begin TLS negotiation
+21:28:26.822  FTPS    *   control channel secured: TLSv1.3 / TLS_AES_256_GCM_SHA384
+21:28:26.822  FTPS   <--  USER student
+21:28:26.822  FTPS   -->  331 User name okay, need password
+21:28:26.863  FTPS   <--  PASS ********
+21:28:26.863  FTPS   -->  230 User logged in, proceed
+21:28:26.863  FTPS   <--  PBSZ 0
+21:28:26.863  FTPS   -->  200 PBSZ=0
+21:28:26.863  FTPS   <--  PROT P
+21:28:26.863  FTPS   -->  200 Protection level set to P (private: data channel encrypted)
+21:28:26.863  FTPS   <--  TYPE A
+21:28:26.863  FTPS   -->  200 Type set to A (ASCII)
+21:28:26.863  FTPS   <--  PASV
+21:28:26.864  FTPS   -->  227 Entering Passive Mode (127,0,0,1,136,27)
+21:28:26.864  FTPS    *   data channel waiting on 127.0.0.1:34843
+21:28:26.864  FTPS   <--  LIST
+21:28:26.864  FTPS    *   passive-mode data connection from 127.0.0.1:48376
+21:28:26.864  FTPS   -->  150 Opening data connection for file list
+21:28:26.866  FTPS    *   data channel protected (PROT P): TLSv1.3
+21:28:26.907  FTPS    *   sent listing (190 bytes) on the data channel
+21:28:26.907  FTPS   -->  226 Transfer complete
+21:28:26.907  FTPS   <--  QUIT
+21:28:26.907  FTPS   -->  221 Goodbye
+21:28:26.907  FTPS    *   closed 127.0.0.1:33974
+21:28:26.907  FTPS    *     Verified certificate | TLSv1.3 / TLS_AES_256_GCM_SHA384
+21:28:26.907  FTPS    *     PROT P (encrypted data channel)
+21:28:26.907  FTPS    *     -rw-r--r-- 1 ftp ftp        160 Dec 10 00:00 readme.txt
+21:28:26.907  FTPS    *     -rw-r--r-- 1 ftp ftp         93 Dec 10 00:00 router-config.txt
+21:28:26.907  FTPS    *     -rw-r--r-- 1 ftp ftp         88 Dec 10 00:00 uploaded_by_client.txt
+21:28:26.907  FTPS    *   === 2. Protected download of readme.txt ===
+21:28:26.908  FTPS    *   connection from 127.0.0.1:33976
+21:28:26.909  FTPS   -->  220 CNC Application Layer FTP service ready
+21:28:26.909  FTPS   <--  AUTH TLS
+21:28:26.909  FTPS   -->  234 AUTH TLS successful; begin TLS negotiation
+21:28:26.911  FTPS    *   control channel secured: TLSv1.3 / TLS_AES_256_GCM_SHA384
+21:28:26.911  FTPS   <--  USER student
+21:28:26.911  FTPS   -->  331 User name okay, need password
+21:28:26.955  FTPS   <--  PASS ********
+21:28:26.955  FTPS   -->  230 User logged in, proceed
+21:28:26.955  FTPS   <--  PBSZ 0
+21:28:26.955  FTPS   -->  200 PBSZ=0
+21:28:26.955  FTPS   <--  PROT P
+21:28:26.955  FTPS   -->  200 Protection level set to P (private: data channel encrypted)
+21:28:26.955  FTPS   <--  TYPE I
+21:28:26.955  FTPS   -->  200 Type set to I (BINARY)
+21:28:26.956  FTPS   <--  PASV
+21:28:26.956  FTPS   -->  227 Entering Passive Mode (127,0,0,1,169,221)
+21:28:26.956  FTPS    *   data channel waiting on 127.0.0.1:43485
+21:28:26.956  FTPS   <--  RETR readme.txt
+21:28:26.956  FTPS    *   passive-mode data connection from 127.0.0.1:46458
+21:28:26.956  FTPS   -->  150 Opening I mode data connection for readme.txt (160 bytes)
+21:28:26.958  FTPS    *   data channel protected (PROT P): TLSv1.3
+21:28:26.999  FTPS    *   transferred 160 bytes on the data channel
+21:28:26.999  FTPS   -->  226 Transfer complete
+21:28:26.999  FTPS   <--  QUIT
+21:28:26.999  FTPS   -->  221 Goodbye
+21:28:26.999  FTPS    *   closed 127.0.0.1:33976
+21:28:26.999  FTPS    *     Verified certificate | TLSv1.3 / TLS_AES_256_GCM_SHA384
+21:28:27.000  FTPS    *     PROT P (encrypted data channel)
+21:28:27.000  FTPS    *     226 Transfer complete
+21:28:27.000  FTPS    *     160 bytes | 91.6 ms
+21:28:27.000  FTPS    *     SHA-256: 706787406a31c9c0caf5717e88a940dda684624304c4f38214879cfe0e232dbc
+21:28:27.000  FTPS    *   === 3. Plain FTP login is refused: TLS is mandatory on this port ===
+21:28:27.000  FTPS    *   connection from 127.0.0.1:33978
+21:28:27.000  FTPS   -->  220 CNC Application Layer FTP service ready
+21:28:27.000  FTPS   <--  USER student
+21:28:27.000  FTPS   -->  530 Explicit FTPS: issue AUTH TLS before USER
+21:28:27.001  FTPS   <--  QUIT
+21:28:27.001  FTPS   -->  221 Goodbye
+21:28:27.001  FTPS    *   closed 127.0.0.1:33978
+21:28:27.001  FTPS    *     refused as expected: 530 Explicit FTPS: issue AUTH TLS before USER

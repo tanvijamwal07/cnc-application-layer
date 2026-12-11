@@ -1,0 +1,38 @@
+
+======================================================================
+   SSH  DEMONSTRATION
+======================================================================
+21:28:27.201  SSH     *   === 1. show ip route over an encrypted channel (host key pinned) ===
+21:28:27.234  SSH     *   connection from 127.0.0.1:44474
+21:28:27.240  SSH     *   user 'admin' authenticated (password)
+21:28:27.241  SSH    -->  show ip route
+21:28:27.241  SSH     *   key exchange complete, cipher aes128-ctr, MAC hmac-sha2-256
+21:28:27.241  SSH    <--  show ip route
+21:28:27.242  SSH    -->  <205 bytes of encrypted command output>, exit status 0
+21:28:27.283  SSH    <--  exit status 0
+21:28:27.283  SSH     *     Verified SSH host key (ssh-rsa, fingerprint 6d:e8:8b:83:5c:ea:93:97...) | cipher aes128-ctr | MAC hmac-sha2-256
+21:28:27.283  SSH     *     Exit status: 0 | 50 ms
+21:28:27.283  SSH     *     
+21:28:27.283  SSH     *     Codes: C - connected, S - static, R - RIP
+21:28:27.283  SSH     *     
+21:28:27.283  SSH     *     C    192.168.1.0/24 is directly connected, GigabitEthernet0/0
+21:28:27.283  SSH     *     C    192.168.2.0/24 is directly connected, GigabitEthernet0/1
+21:28:27.283  SSH     *     S*   0.0.0.0/0 [1/0] via 192.168.2.254
+21:28:27.283  SSH     *   === 2. an unknown command returns exit status 1 ===
+21:28:27.287  SSH     *   closed 127.0.0.1:44474
+21:28:27.316  SSH     *   connection from 127.0.0.1:44478
+21:28:27.363  SSH     *   user 'admin' authenticated (password)
+21:28:27.364  SSH    -->  format c:
+21:28:27.364  SSH     *   key exchange complete, cipher aes128-ctr, MAC hmac-sha2-256
+21:28:27.364  SSH    <--  format c:
+21:28:27.365  SSH    -->  <59 bytes of encrypted command output>, exit status 1
+21:28:27.407  SSH    <--  exit status 1
+21:28:27.408  SSH     *   closed 127.0.0.1:44478
+21:28:27.408  SSH     *     Verified SSH host key (ssh-rsa, fingerprint 6d:e8:8b:83:5c:ea:93:97...) | cipher aes128-ctr | MAC hmac-sha2-256
+21:28:27.408  SSH     *     Exit status: 1 | 92 ms
+21:28:27.408  SSH     *     
+21:28:27.408  SSH     *     % Unknown command: 'format c:'   (type 'help' for the list)
+21:28:27.408  SSH     *   === 3. a wrong password is rejected ===
+21:28:27.440  SSH     *   connection from 127.0.0.1:44480
+21:28:27.445  SSH     *   authentication failed for 'admin'
+21:28:27.445  SSH     *     rejected as expected: Authentication failed.

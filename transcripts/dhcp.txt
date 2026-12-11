@@ -1,0 +1,86 @@
+
+======================================================================
+   DHCP  DEMONSTRATION
+======================================================================
+21:28:26.399  DHCP    *   === 1. first client performs DORA ===
+21:28:26.399  DHCP    *   DISCOVER bytes on the wire (first 160):
+21:28:26.400  DHCP   -->  DHCPDISCOVER (broadcast) from 00:1a:2b:3c:4d:5e (xid 0x4117b77a)
+21:28:26.400  DHCP   <--  DHCPDISCOVER from 00:1a:2b:3c:4d:5e (xid 0x4117b77a)
+21:28:26.401  DHCP    *   decoded packet:
+21:28:26.401  DHCP   -->  DHCPOFFER 192.168.50.100 to 00:1a:2b:3c:4d:5e
+21:28:26.401  DHCP    *   offer bytes on the wire (first 160):
+21:28:26.401  DHCP   <--  DHCPOFFER  yiaddr=192.168.50.100  server=127.0.0.1
+21:28:26.401  DHCP   -->  DHCPREQUEST for 192.168.50.100 from 00:1a:2b:3c:4d:5e (xid 0x4117b77a)
+21:28:26.401  DHCP   <--  DHCPREQUEST from 00:1a:2b:3c:4d:5e (xid 0x4117b77a)
+21:28:26.401  DHCP    *   decoded packet:
+21:28:26.401  DHCP   -->  DHCPACK 192.168.50.100 to 00:1a:2b:3c:4d:5e, lease 86400s
+21:28:26.401  DHCP   <--  DHCPACK - lease granted
+21:28:26.401  DHCP    *   --- ipconfig /all equivalent -------------------
+21:28:26.401  DHCP    *      Host Name . . . . . : PC0
+21:28:26.401  DHCP    *      Physical Address. . : 00:1a:2b:3c:4d:5e
+21:28:26.401  DHCP    *      DHCP Enabled. . . . : Yes
+21:28:26.401  DHCP    *      IPv4 Address. . . . : 192.168.50.100
+21:28:26.401  DHCP    *      Subnet Mask . . . . : 255.255.255.0
+21:28:26.401  DHCP    *      Default Gateway . . : 192.168.50.1
+21:28:26.401  DHCP    *      DHCP Server . . . . : 127.0.0.1
+21:28:26.401  DHCP    *      DNS Servers . . . . : 192.168.50.1
+21:28:26.401  DHCP    *      Lease Time. . . . . : 86400 seconds
+21:28:26.402  DHCP    *   -----------------------------------------------
+21:28:26.402  DHCP    *   === 2. a second client gets the NEXT address ===
+21:28:26.402  DHCP    *   DISCOVER bytes on the wire (first 160):
+21:28:26.402  DHCP   -->  DHCPDISCOVER (broadcast) from 00:1a:2b:3c:4d:5f (xid 0xecd59eca)
+21:28:26.402  DHCP   <--  DHCPDISCOVER from 00:1a:2b:3c:4d:5f (xid 0xecd59eca)
+21:28:26.402  DHCP    *   decoded packet:
+21:28:26.402  DHCP   -->  DHCPOFFER 192.168.50.101 to 00:1a:2b:3c:4d:5f
+21:28:26.402  DHCP    *   offer bytes on the wire (first 160):
+21:28:26.402  DHCP   <--  DHCPOFFER  yiaddr=192.168.50.101  server=127.0.0.1
+21:28:26.402  DHCP   -->  DHCPREQUEST for 192.168.50.101 from 00:1a:2b:3c:4d:5f (xid 0xecd59eca)
+21:28:26.402  DHCP   <--  DHCPREQUEST from 00:1a:2b:3c:4d:5f (xid 0xecd59eca)
+21:28:26.402  DHCP    *   decoded packet:
+21:28:26.402  DHCP   -->  DHCPACK 192.168.50.101 to 00:1a:2b:3c:4d:5f, lease 86400s
+21:28:26.402  DHCP   <--  DHCPACK - lease granted
+21:28:26.402  DHCP    *   --- ipconfig /all equivalent -------------------
+21:28:26.403  DHCP    *      Host Name . . . . . : PC1
+21:28:26.403  DHCP    *      Physical Address. . : 00:1a:2b:3c:4d:5f
+21:28:26.403  DHCP    *      DHCP Enabled. . . . : Yes
+21:28:26.403  DHCP    *      IPv4 Address. . . . : 192.168.50.101
+21:28:26.403  DHCP    *      Subnet Mask . . . . : 255.255.255.0
+21:28:26.403  DHCP    *      Default Gateway . . : 192.168.50.1
+21:28:26.403  DHCP    *      DHCP Server . . . . : 127.0.0.1
+21:28:26.403  DHCP    *      DNS Servers . . . . : 192.168.50.1
+21:28:26.403  DHCP    *      Lease Time. . . . . : 86400 seconds
+21:28:26.403  DHCP    *   -----------------------------------------------
+21:28:26.403  DHCP    *   === 3. the same client asks again - same lease back ===
+21:28:26.403  DHCP    *   DISCOVER bytes on the wire (first 160):
+21:28:26.403  DHCP   -->  DHCPDISCOVER (broadcast) from 00:1a:2b:3c:4d:5e (xid 0x3dd78922)
+21:28:26.403  DHCP   <--  DHCPDISCOVER from 00:1a:2b:3c:4d:5e (xid 0x3dd78922)
+21:28:26.403  DHCP    *   decoded packet:
+21:28:26.403  DHCP   -->  DHCPOFFER 192.168.50.100 to 00:1a:2b:3c:4d:5e
+21:28:26.403  DHCP    *   offer bytes on the wire (first 160):
+21:28:26.403  DHCP   <--  DHCPOFFER  yiaddr=192.168.50.100  server=127.0.0.1
+21:28:26.403  DHCP   -->  DHCPREQUEST for 192.168.50.100 from 00:1a:2b:3c:4d:5e (xid 0x3dd78922)
+21:28:26.403  DHCP   <--  DHCPREQUEST from 00:1a:2b:3c:4d:5e (xid 0x3dd78922)
+21:28:26.403  DHCP    *   decoded packet:
+21:28:26.403  DHCP   -->  DHCPACK 192.168.50.100 to 00:1a:2b:3c:4d:5e, lease 86400s
+21:28:26.403  DHCP   <--  DHCPACK - lease granted
+21:28:26.403  DHCP    *   --- ipconfig /all equivalent -------------------
+21:28:26.403  DHCP    *      Host Name . . . . . : PC0
+21:28:26.403  DHCP    *      Physical Address. . : 00:1a:2b:3c:4d:5e
+21:28:26.403  DHCP    *      DHCP Enabled. . . . : Yes
+21:28:26.403  DHCP    *      IPv4 Address. . . . : 192.168.50.100
+21:28:26.403  DHCP    *      Subnet Mask . . . . : 255.255.255.0
+21:28:26.403  DHCP    *      Default Gateway . . : 192.168.50.1
+21:28:26.403  DHCP    *      DHCP Server . . . . : 127.0.0.1
+21:28:26.403  DHCP    *      DNS Servers . . . . : 192.168.50.1
+21:28:26.403  DHCP    *      Lease Time. . . . . : 86400 seconds
+21:28:26.403  DHCP    *   -----------------------------------------------
+21:28:26.403  DHCP    *   === 4. requesting an address that was never offered -> NAK ===
+21:28:26.403  DHCP   -->  DHCPREQUEST for 192.168.50.200 from 00:aa:bb:cc:dd:ee (xid 0x9b878bed)
+21:28:26.404  DHCP   <--  DHCPREQUEST from 00:aa:bb:cc:dd:ee (xid 0x9b878bed)
+21:28:26.404  DHCP    *   decoded packet:
+21:28:26.404  DHCP   -->  DHCPNAK to 00:aa:bb:cc:dd:ee - 192.168.50.200 was never offered
+21:28:26.404  DHCP    *   === 5. release the first address ===
+21:28:26.404  DHCP   -->  DHCPRELEASE 192.168.50.100 from 00:1a:2b:3c:4d:5e (xid 0x4117b77a)
+21:28:26.404  DHCP   <--  DHCPRELEASE from 00:1a:2b:3c:4d:5e (xid 0x4117b77a)
+21:28:26.404  DHCP    *   decoded packet:
+21:28:26.404  DHCP    *   DHCPRELEASE - 192.168.50.100 returned to the pool

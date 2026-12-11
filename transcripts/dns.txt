@@ -1,0 +1,34 @@
+
+======================================================================
+   DNS  DEMONSTRATION
+======================================================================
+21:28:20.000  DNS     *   === 1. A record lookup ===
+21:28:20.000  DNS    -->  query id=0xf604 www.cnclab.local. A
+21:28:20.001  DNS    <--  query id=0xf604 rd=1 www.cnclab.local. A from 127.0.0.1:59709
+21:28:20.001  DNS     *   query bytes on the wire:
+21:28:20.001  DNS    -->  answer  www.cnclab.local. A 127.0.0.1  ttl=300
+21:28:20.001  DNS    <--  response aa=1 rcode=NOERROR answers=1
+21:28:20.001  DNS    <--    www.cnclab.local.  300  IN  A  127.0.0.1
+21:28:20.001  DNS     *   === 2. another A record ===
+21:28:20.001  DNS    -->  query id=0x78c7 smvdu.cnclab.local. A
+21:28:20.001  DNS    <--  query id=0x78c7 rd=1 smvdu.cnclab.local. A from 127.0.0.1:37321
+21:28:20.001  DNS     *   query bytes on the wire:
+21:28:20.001  DNS    -->  answer  smvdu.cnclab.local. A 10.0.0.25  ttl=300
+21:28:20.001  DNS    <--  response aa=1 rcode=NOERROR answers=1
+21:28:20.001  DNS    <--    smvdu.cnclab.local.  300  IN  A  10.0.0.25
+21:28:20.001  DNS     *   === 3. CNAME, resolved through to the A record ===
+21:28:20.001  DNS    -->  query id=0xad65 web.cnclab.local. A
+21:28:20.001  DNS    <--  query id=0xad65 rd=1 web.cnclab.local. A from 127.0.0.1:59769
+21:28:20.002  DNS     *   query bytes on the wire:
+21:28:20.002  DNS    -->  answer  web.cnclab.local. CNAME www.cnclab.local.  ttl=300
+21:28:20.002  DNS    -->  answer  www.cnclab.local. A 127.0.0.1  ttl=300
+21:28:20.002  DNS    <--  response aa=1 rcode=NOERROR answers=2
+21:28:20.002  DNS    <--    web.cnclab.local.  300  IN  CNAME  www.cnclab.local.
+21:28:20.002  DNS    <--    www.cnclab.local.  300  IN  A  127.0.0.1
+21:28:20.002  DNS     *   === 4. name that does not exist ===
+21:28:20.002  DNS    -->  query id=0x55b3 nosuchhost.cnclab.local. A
+21:28:20.002  DNS    <--  query id=0x55b3 rd=1 nosuchhost.cnclab.local. A from 127.0.0.1:51238
+21:28:20.002  DNS     *   query bytes on the wire:
+21:28:20.002  DNS    -->  response rcode=NXDOMAIN (no such name)
+21:28:20.002  DNS    <--  response aa=1 rcode=NXDOMAIN answers=0
+21:28:20.002  DNS    <--    ** server can't find nosuchhost.cnclab.local.: NXDOMAIN
